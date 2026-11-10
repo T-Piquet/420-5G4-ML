@@ -16,7 +16,14 @@ RUN if [ "${REINSTALL_CMAKE_VERSION_FROM_SOURCE}" != "none" ]; then \
 # [Optional] Uncomment this section to install additional packages.
 RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     && apt-get -y install --no-install-recommends python3-pybind11 pybind11-dev python3-tk python3-venv \
-    zstd \
+    curl ca-certificates zstd \
     fonts-noto-color-emoji fonts-noto-core fonts-dejavu-core fonts-noto-extra
 
-# ajouter installation ollama et opencode
+# Installer opencode (assistant de code IA) et le rendre disponible pour tous les utilisateurs
+RUN curl -fsSL https://opencode.ai/install | bash \
+    && mv /root/.opencode/bin/opencode /usr/local/bin/opencode \
+    && chmod +x /usr/local/bin/opencode \
+    && opencode --version
+
+# Note : Ollama n'est pas installé dans l'image. Utiliser Ollama sur l'hôte
+# (http://localhost:11434) ou une clé API cloud, puis `opencode auth login`.

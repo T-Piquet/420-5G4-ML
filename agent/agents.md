@@ -1,0 +1,121 @@
+# agents.md — Système de gestion de bibliothèque personnelle
+
+> Fichier généré avec `/init` (opencode) puis maintenu à jour à chaque étape.
+> **Dernière mise à jour : 2026-11-10**
+
+## Contexte
+
+Atelier 3 du cours 420-5G4 (LLM agentique). Le dépôt contient déjà le TP C++ :
+un gestionnaire de bibliothèque personnelle en ligne de commande. L'objectif de
+cet atelier est de remplacer l'interface CLI par une **interface graphique Python
+avec customTkinter**, en réutilisant la logique C++ existante via **pybind11**.
+
+## Objectifs
+
+1. Exposer les classes C++ (`Book`, `User`, `Library`, `FileManager`) à Python
+   avec pybind11.
+2. Développer une GUI customTkinter qui couvre les fonctionnalités du menu CLI :
+   ajout/suppression/recherche de livres, gestion des utilisateurs, emprunts et
+   retours, statistiques, sauvegarde et copie de sauvegarde.
+3. Documenter la collaboration avec l'assistant IA : `agents.md` versionné et
+   sessions de chat exportées dans `chatsLogs/`.
+
+## Structure du projet
+
+```
+agent/
+├── .devcontainer/          # devcontainer Debian + pybind11 + tkinter + opencode
+├── data/                   # books.txt et users.txt (données de test)
+├── book.h/.cpp             # modèle Livre
+├── user.h/.cpp             # modèle Utilisateur
+├── library.h/.cpp          # logique métier (collection de livres et d'utilisateurs)
+├── filemanager.h/.cpp      # persistance (lecture/écriture des fichiers texte)
+├── main.cpp                # interface CLI existante
+├── CMakeLists.txt          # build CLI (+ module Python à venir)
+└── agents.md               # ce fichier
+```
+
+## API C++ existante (à exposer en Python)
+
+| Classe | Méthodes principales |
+|---|---|
+| `Book` | `getTitle`, `getAuthor`, `getISBN`, `getAvailability`, `getBorrowerId`, `toString` |
+| `User` | `getName`, `getUserId`, `getBorrowedBooks`, `hasBorrowedBook`, `toString` |
+| `Library` | `addBook`, `removeBook`, `findBookByISBN`, `searchBooksByTitle`, `searchBooksByAuthor`, `getAvailableBooks`, `getAllBooks`, `addUser`, `findUserById`, `getAllUsers`, `checkOutBook`, `returnBook`, `getTotalBooks`, `getAvailableBookCount`, `getCheckedOutBookCount` |
+| `FileManager` | `saveLibraryData`, `loadLibraryData`, `createBackup`, `fileExists` |
+
+Format de stockage (pipe) : `titre|auteur|isbn|disponible|emprunteur` et
+`nom|id|isbn1,isbn2,...`.
+
+## Environnement
+
+- Devcontainer fourni (`agent/.devcontainer`) : Debian 13, CMake, g++, Python 3,
+  `pybind11-dev`, `python3-tk`, polices.
+- **opencode** est installé dans l'image (binaire dans `/usr/local/bin/opencode`).
+- Modèle de l'assistant : `deepseek v4.1-flash` (Ollama Cloud). Alternatives :
+  `gemma4 36B` (qualité) et `gemma4 26B` (rapidité).
+
+## Conventions de collaboration avec l'IA
+
+- **Planifier avant de coder** : utiliser le mode `plan` d'opencode pour toute
+  fonctionnalité non triviale.
+- **Petites étapes testables** : une fonctionnalité → un test → un commit.
+- **Traçabilité** : exporter les sessions (`/export`) dans `chatsLogs/` et les
+  committer avec le code.
+- **Contexte** : `/compact` ou nouvelle session dès que l'on change de composant.
+- **agents.md** : mis à jour et committé à chaque étape (état d'avancement,
+  décisions, commandes).
+- Versionner régulièrement en Git, avec des messages explicites.
+
+## Décisions d'architecture (Phase 1)
+
+- Nom du module Python : `bibliotheque_py` (l'exécutable CLI garde le nom
+  `bibliotheque`).
+- Les bindings renvoient des **copies** de `Book`/`User` (via `std::vector`
+  converti en listes Python) pour éviter les pointeurs invalides si la
+  bibliothèque est modifiée pendant l'affichage.
+- Les noms Python suivent `snake_case` (`add_book`, `search_books_by_title`).
+- La GUI charge les données une fois au démarrage, sauvegarde à la fermeture et
+  via un bouton dédié.
+- Format des dates/dossiers de chat : `chatsLogs/AAAA-MM-JJ-sujet.md`.
+
+## Plan de travail
+
+### Phase 1 — Planification (terminée)
+
+- [x] Analyse du code C++ et de l'API existante
+- [x] Choix de l'architecture pybind11 + customTkinter
+- [x] `agents.md` créé et versionné
+- [x] opencode ajouté au Dockerfile du devcontainer
+
+### Phase 2 — Développement de la GUI
+
+- [ ] Bindings pybind11 (`bindings.cpp`) et compilation CMake
+- [ ] GUI customTkinter : livres (ajout, suppression, recherche)
+- [ ] GUI customTkinter : utilisateurs
+- [ ] GUI customTkinter : emprunts et retours
+- [ ] GUI customTkinter : statistiques, sauvegarde, copie de sauvegarde
+- [ ] Validation de l'interfaçage Python ↔ C++
+
+## Commandes utiles
+
+```bash
+# Compiler le CLI
+mkdir -p build && cd build && cmake .. && make
+
+# Compiler le module Python
+pip install pybind11 customtkinter
+cmake -S . -B build
+cmake --build build
+
+# Lancer la GUI
+python bibliotheque_gui.py --data-dir data
+```
+
+## État d'avancement
+
+| Date | Étape | État |
+|---|---|---|
+| 2026-11-10 | Phase 1 : planification, agents.md, opencode dans le devcontainer | Terminé |
+| 2026-11-17 | Phase 2 : bindings + début GUI | À venir |
+| 2026-11-30 | Finalisation et remise | À venir |
