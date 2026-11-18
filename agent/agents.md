@@ -1,7 +1,7 @@
 # agents.md — Système de gestion de bibliothèque personnelle
 
 > Fichier généré avec `/init` (opencode) puis maintenu à jour à chaque étape.
-> **Dernière mise à jour : 2026-11-10**
+> **Dernière mise à jour : 2026-11-17**
 
 ## Contexte
 
@@ -90,12 +90,12 @@ Format de stockage (pipe) : `titre|auteur|isbn|disponible|emprunteur` et
 
 ### Phase 2 — Développement de la GUI
 
-- [ ] Bindings pybind11 (`bindings.cpp`) et compilation CMake
-- [ ] GUI customTkinter : livres (ajout, suppression, recherche)
-- [ ] GUI customTkinter : utilisateurs
+- [x] Bindings pybind11 (`bindings.cpp`) et compilation CMake
+- [x] GUI customTkinter : livres (ajout, suppression, recherche)
+- [x] GUI customTkinter : utilisateurs
 - [ ] GUI customTkinter : emprunts et retours
 - [ ] GUI customTkinter : statistiques, sauvegarde, copie de sauvegarde
-- [ ] Validation de l'interfaçage Python ↔ C++
+- [x] Validation de l'interfaçage Python ↔ C++ (scripts de test en REPL)
 
 ## Commandes utiles
 
@@ -117,5 +117,16 @@ python bibliotheque_gui.py --data-dir data
 | Date | Étape | État |
 |---|---|---|
 | 2026-11-10 | Phase 1 : planification, agents.md, opencode dans le devcontainer | Terminé |
-| 2026-11-17 | Phase 2 : bindings + début GUI | À venir |
+| 2026-11-17 | Phase 2 : bindings pybind11 + GUI livres/utilisateurs | Terminé |
 | 2026-11-30 | Finalisation et remise | À venir |
+
+## Notes d'implémentation (Phase 2)
+
+- Le module `bibliotheque_py` est copié à la racine de `agent/` après compilation
+  (`LIBRARY_OUTPUT_DIRECTORY` avec `$<0:>` pour éviter `Release/` sous Visual
+  Studio). Les binaires (`*.pyd`, `*.so`, `build/`) sont ignorés par Git.
+- `FindPython` doit être appelé avec `Development.Module` **avant**
+  `pybind11_add_module`, sinon `python_add_library` est inconnu (pybind11 3.x).
+- Vérification en REPL : `Library()`, `add_book`, `search_books_by_title`,
+  `find_book_by_isbn` renvoient les données attendues ; la GUI a été testée
+  avec `agent/data` (41 livres, 25 utilisateurs).
