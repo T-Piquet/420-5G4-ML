@@ -1,0 +1,5 @@
+.venv/
+.venv-agent/
+__pycache__/
+*.pyc
+agent/python/build/
