@@ -1,15 +1,25 @@
-cmake_minimum_required(VERSION 3.21)
-project(bibliotheque)
+cmake_minimum_required(VERSION 3.15)
 
-file(GLOB SOURCES "*.cpp")
-add_executable(${PROJECT_NAME} ${SOURCES})
+project(library_module)
 
-# Specifie qu'on veut la version C++17 du langage
-set_target_properties(${PROJECT_NAME} PROPERTIES
-    CXX_STANDARD 17
-    CXX_STANDARD_REQUIRED YES
-    CXX_EXTENSIONS NO
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Python COMPONENTS Interpreter Development REQUIRED)
+
+execute_process(
+    COMMAND python -m pybind11 --cmakedir
+    OUTPUT_VARIABLE pybind11_DIR
+    OUTPUT_STRIP_TRAILING_WHITESPACE
 )
 
-# flag pour tous les warnings possible
-target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic)
+find_package(pybind11 CONFIG REQUIRED)
+
+pybind11_add_module(
+    library_module
+    bindings.cpp
+    book.cpp
+    user.cpp
+    library.cpp
+    filemanager.cpp
+)
