@@ -19,4 +19,9 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     zstd \
     fonts-noto-color-emoji fonts-noto-core fonts-dejavu-core fonts-noto-extra
 
-# ajouter installation ollama et opencode
+# Installation ollama
+RUN curl -fsSL https://ollama.com/install.sh | sh
+
+# Installation opencode (dans l'utilisateur vscode)
+USER vscode
+RUN curl -fsSL https://opencode.ai/v2/install | bash
