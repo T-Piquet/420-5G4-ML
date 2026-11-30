@@ -11,7 +11,6 @@ stats_text = ctk.StringVar(value="")
 disponibles_text = ctk.StringVar(value="Livres disponibles : 0 (0 %)")
 indisponibles_text = ctk.StringVar(value="Livres non disponibles : 0 (0 %)")
 search_criteria = ctk.StringVar(value="Titre")
-search_results_text = ctk.StringVar(value="Aucun livre ajouté.")
 
 
 def update_stats():
@@ -28,19 +27,38 @@ def update_stats():
     progress_indisponibles.set(ratio_indisponibles)
 
 
+def show_search_message(message):
+    for widget in search_results_frame.winfo_children():
+        widget.destroy()
+    ctk.CTkLabel(search_results_frame, text=message, justify="left", wraplength=440).pack(anchor="w")
+
+
 def search_books():
     query = search_entry.get().strip().lower()
-    if not query:
-        search_results_text.set("Aucun livre ajouté." if not books else "Entrez un titre ou un auteur.")
+    if query:
+        index = 0 if search_criteria.get() == "Titre" else 1
+        resultats = [book for book in books if query in book[index].lower()]
+        message = "Aucun livre trouvé."
+    else:
+        resultats = books
+        message = "Aucun livre ajouté."
+
+    if not resultats:
+        show_search_message(message)
         return
 
-    index = 0 if search_criteria.get() == "Titre" else 1
-    resultats = [
-        f"{book[0]} — {book[1]} ({'disponible' if book[3] else 'non disponible'})"
-        for book in books
-        if query in book[index].lower()
-    ]
-    search_results_text.set("\n".join(resultats) if resultats else "Aucun livre trouvé.")
+    for widget in search_results_frame.winfo_children():
+        widget.destroy()
+
+    for book in resultats:
+        row = ctk.CTkFrame(search_results_frame, fg_color="transparent")
+        row.pack(fill="x", pady=2)
+        if book[3]:
+            ctk.CTkLabel(row, text="●", text_color="#2CC985", width=12).pack(side="left", padx=(0, 6))
+        else:
+            ctk.CTkLabel(row, text="", width=12).pack(side="left", padx=(0, 6))
+        etat = "disponible" if book[3] else "non disponible"
+        ctk.CTkLabel(row, text=f"{book[0]} — {book[1]} ({etat})", justify="left", wraplength=400).pack(side="left")
 
 
 def add_book():
@@ -104,8 +122,10 @@ search_entry.pack(padx=16, pady=(4, 8), fill="x")
 
 ctk.CTkButton(search_tab, text="Rechercher", command=search_books).pack(anchor="e", padx=16, pady=(0, 8))
 
-ctk.CTkLabel(search_tab, textvariable=search_results_text, justify="left", wraplength=440).pack(anchor="w", padx=16, pady=(8, 16))
+search_results_frame = ctk.CTkFrame(search_tab, fg_color="transparent")
+search_results_frame.pack(fill="x", padx=16, pady=(8, 16))
 
 update_stats()
+search_books()
 
 app.mainloop()
