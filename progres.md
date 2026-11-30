@@ -11,7 +11,7 @@ L'interface CustomTkinter de l'ajout d'un livre est en place, avec un onglet pou
 ## Fait
 
 - Titre principal `Bibliothèque`, centré, en gras.
-- Fenêtre principale dimensionnée à `500x470`.
+- Fenêtre principale dimensionnée à `500x430`.
 - `CTkTabview` avec deux onglets : `Ajout d'un livre` et `Statistiques`.
 - Conteneur blanc `CTkFrame` pour le formulaire dans l'onglet `Ajout d'un livre`.
 - Bouton `Ajouter un livre` placé au-dessus des champs, aligné à droite.
@@ -19,10 +19,10 @@ L'interface CustomTkinter de l'ajout d'un livre est en place, avec un onglet pou
   - `Titre du livre` : `Ex : La Scouine`
   - `Auteur` : `Ex : Albert Léberge`
   - `ISBN` : `Ex : 978-2-1234-5678-9`
-- Case à cocher `Disponible`, cochée par défaut et réinitialisée après chaque ajout.
-- Fonction `add_book()` : lecture des champs, ajout dans la liste `books` avec l'état de disponibilité, vidage des champs, mise à jour du statut et des statistiques.
-- Fonction `update_stats()` : total des livres, nombre de livres disponibles, nombre de livres non disponibles et liste des titres dans chaque catégorie.
-- Label de statut relié à `status_text` : plus de référence à `status_label` non défini.
+- Les livres ajoutés sont enregistrés comme disponibles par défaut (`True`) ; la case à cocher a été retirée du formulaire.
+- Fonction `add_book()` : lecture des champs, ajout dans la liste `books`, vidage des champs, affichage de `Ajouté !` et mise à jour des statistiques.
+- Fonction `update_stats()` : total des livres, nombre de livres disponibles et nombre de livres non disponibles ; les sections de titres ont été retirées de l'onglet Statistiques.
+- Label de statut relié à `status_text` : vide au départ, puis `Ajouté !` après un ajout ; le total n'apparaît plus dans la page d'ajout.
 
 ## À corriger
 

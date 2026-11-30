@@ -3,31 +3,20 @@ import customtkinter as ctk
 ctk.set_appearance_mode("System")
 app = ctk.CTk()
 app.title("Bibliothèque")
-app.geometry("500x470")
+app.geometry("500x430")
 
 books = []
-status_text = ctk.StringVar(value="Total livres : 0")
+status_text = ctk.StringVar(value="")
 stats_text = ctk.StringVar(value="")
-disponible_var = ctk.BooleanVar(value=True)
 
 
 def update_stats():
-    disponibles = [book[0] for book in books if book[3]]
-    indisponibles = [book[0] for book in books if not book[3]]
-    lignes = [
-        f"Total des livres : {len(books)}",
-        f"Livres disponibles : {len(disponibles)}",
-        f"Livres non disponibles : {len(indisponibles)}",
-    ]
-    if disponibles:
-        lignes.append("")
-        lignes.append("Livres disponibles :")
-        lignes.extend(f"- {titre}" for titre in disponibles)
-    if indisponibles:
-        lignes.append("")
-        lignes.append("Livres non disponibles :")
-        lignes.extend(f"- {titre}" for titre in indisponibles)
-    stats_text.set("\n".join(lignes))
+    disponibles = sum(1 for book in books if book[3])
+    stats_text.set(
+        f"Total des livres : {len(books)}\n"
+        f"Livres disponibles : {disponibles}\n"
+        f"Livres non disponibles : {len(books) - disponibles}"
+    )
 
 
 def add_book():
@@ -35,13 +24,12 @@ def add_book():
     a = author_entry.get().strip()
     i = isbn_entry.get().strip()
     if t and a and i:
-        books.append((t, a, i, disponible_var.get()))
-        status_text.set(f"Ajouté ! Total livres : {len(books)}")
+        books.append((t, a, i, True))
+        status_text.set("Ajouté !")
         update_stats()
         title_entry.delete(0, "end")
         author_entry.delete(0, "end")
         isbn_entry.delete(0, "end")
-        disponible_var.set(True)
 
 ctk.CTkLabel(app, text="Bibliothèque", font=ctk.CTkFont(size=20, weight="bold")).pack(pady=(16, 0))
 
@@ -67,8 +55,6 @@ author_entry.pack(padx=12, pady=(4, 0), fill="x")
 ctk.CTkLabel(container, text="ISBN").pack(anchor="w", padx=12, pady=(10, 0))
 isbn_entry = ctk.CTkEntry(container, placeholder_text="Ex : 978-2-1234-5678-9")
 isbn_entry.pack(padx=12, pady=(4, 0), fill="x")
-
-ctk.CTkCheckBox(container, text="Disponible", variable=disponible_var).pack(anchor="w", padx=12, pady=(10, 0))
 
 ctk.CTkLabel(container, textvariable=status_text).pack(anchor="w", padx=12, pady=(10, 0))
 
