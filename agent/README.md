@@ -71,3 +71,4 @@ Historique des échanges par phase :
 [phase 3 : fenêtre principale](chatsLogs/phase3-fenetre-principale.md),
 [phase 4 : livres](chatsLogs/phase4-livres.md),
 [phase 5 : utilisateurs et statistiques](chatsLogs/phase5-utilisateurs-statistiques.md).
+[phase 6 : données](chatsLogs/phase6-donnees.md).

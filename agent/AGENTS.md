@@ -8,8 +8,7 @@ not be modified.
 
 The GUI is built in phases described in `PLAN.md` (behaviour in `docs/tkinter.md`, API
 mapping in `docs/cli.md`, classes in `docs/classes.md`). Done: bindings, service + tests,
-app shell, **Livres** view, **Utilisateurs** view, **Statistiques** view. Still placeholder in
-`gui/app.py`: Données.
+app shell, **Livres** view, **Utilisateurs** view, **Statistiques** view, **Données** view.
 
 ## Build and run
 
@@ -52,8 +51,8 @@ pytest -q                                 # GUI service tests (gui/tests/)
 
 - `gui/service.py` wraps `bibliotheque_core` and is the only module that touches C++;
   views call it directly. Views: `gui/app.py` (shell + sidebar), `gui/books_view.py`,
-  `gui/users_view.py`, `gui/stats_view.py`, `gui/dialogs.py`. `gui/models.py` holds the
-  dataclasses returned by the service.
+  `gui/users_view.py`, `gui/stats_view.py`, `gui/data_view.py`, `gui/dialogs.py`.
+  `gui/models.py` holds the dataclasses returned by the service.
 - The service reads/writes `data/` (relative to the working directory) and the app
   **saves on close**. Run the GUI/CLI against a copy (`cp -r data /tmp/lib`) for manual
   checks.
@@ -107,5 +106,7 @@ pytest -q                                 # GUI service tests (gui/tests/)
   but `books.txt` / `users.txt` are tracked, so running the app with `-d data` still
   shows them as modified. Never commit those changes (`git checkout data/`).
 - `*.log` and `build/` are gitignored.
-- `README.md` is the graded TP write-up (French answers to questions 1 and 2). Do not
-  rewrite it as part of code changes.
+- `README.md` is the project's user-facing README (French) and links the documentation
+  for grading. The old TP C++ write-up (questions 1 and 2) lives in
+  `docs/tp-cpp-questions.md`; do not rewrite it. When a phase adds a chat log in
+  `chatsLogs/`, add its link in the README's history list.

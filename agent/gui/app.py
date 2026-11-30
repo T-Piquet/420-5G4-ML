@@ -2,6 +2,7 @@ import customtkinter as ctk
 from tkinter import messagebox
 
 from gui.books_view import BooksView
+from gui.data_view import DataView
 from gui.stats_view import StatsView
 from gui.users_view import UsersView
 
@@ -9,30 +10,6 @@ ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
 NAV_ITEMS = ("Livres", "Utilisateurs", "Statistiques", "Données")
-
-DESCRIPTIONS = {
-    "Données": "Import et export CSV, et création d'une sauvegarde.",
-}
-
-
-class PlaceholderView(ctk.CTkFrame):
-    """Contenu temporaire en attendant les vues des phases suivantes."""
-
-    def __init__(self, master, title, description):
-        super().__init__(master, fg_color="transparent")
-
-        ctk.CTkLabel(
-            self,
-            text=title,
-            font=ctk.CTkFont(size=30, weight="bold"),
-        ).pack(anchor="w", padx=40, pady=(40, 8))
-
-        ctk.CTkLabel(
-            self,
-            text=description,
-            font=ctk.CTkFont(size=15),
-            text_color=("gray30", "gray70"),
-        ).pack(anchor="w", padx=40)
 
 
 class LibraryApp(ctk.CTk):
@@ -104,10 +81,8 @@ class LibraryApp(ctk.CTk):
                 self.views[name] = UsersView(self.content, self.service)
             elif name == "Statistiques":
                 self.views[name] = StatsView(self.content, self.service)
-            else:
-                self.views[name] = PlaceholderView(
-                    self.content, name, DESCRIPTIONS[name]
-                )
+            elif name == "Données":
+                self.views[name] = DataView(self.content, self.service)
 
     def show_view(self, name):
         self.current_view = name
