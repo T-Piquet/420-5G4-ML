@@ -2,6 +2,8 @@ import customtkinter as ctk
 from tkinter import messagebox
 
 from gui.books_view import BooksView
+from gui.stats_view import StatsView
+from gui.users_view import UsersView
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
@@ -9,9 +11,6 @@ ctk.set_default_color_theme("blue")
 NAV_ITEMS = ("Livres", "Utilisateurs", "Statistiques", "Données")
 
 DESCRIPTIONS = {
-    "Livres": "Liste des livres, recherche, ajout, suppression, emprunt et retour.",
-    "Utilisateurs": "Liste des utilisateurs et ajout d'un utilisateur.",
-    "Statistiques": "Nombre d'utilisateurs, de livres disponibles et de livres empruntés.",
     "Données": "Import et export CSV, et création d'une sauvegarde.",
 }
 
@@ -101,6 +100,10 @@ class LibraryApp(ctk.CTk):
         for name in NAV_ITEMS:
             if name == "Livres":
                 self.views[name] = BooksView(self.content, self.service)
+            elif name == "Utilisateurs":
+                self.views[name] = UsersView(self.content, self.service)
+            elif name == "Statistiques":
+                self.views[name] = StatsView(self.content, self.service)
             else:
                 self.views[name] = PlaceholderView(
                     self.content, name, DESCRIPTIONS[name]

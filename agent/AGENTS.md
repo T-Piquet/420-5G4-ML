@@ -8,8 +8,8 @@ not be modified.
 
 The GUI is built in phases described in `PLAN.md` (behaviour in `docs/tkinter.md`, API
 mapping in `docs/cli.md`, classes in `docs/classes.md`). Done: bindings, service + tests,
-app shell, **Livres** view. Still placeholders in `gui/app.py`: Utilisateurs, Statistiques,
-Données.
+app shell, **Livres** view, **Utilisateurs** view, **Statistiques** view. Still placeholder in
+`gui/app.py`: Données.
 
 ## Build and run
 
@@ -52,7 +52,8 @@ pytest -q                                 # GUI service tests (gui/tests/)
 
 - `gui/service.py` wraps `bibliotheque_core` and is the only module that touches C++;
   views call it directly. Views: `gui/app.py` (shell + sidebar), `gui/books_view.py`,
-  `gui/dialogs.py`. `gui/models.py` holds the dataclasses returned by the service.
+  `gui/users_view.py`, `gui/stats_view.py`, `gui/dialogs.py`. `gui/models.py` holds the
+  dataclasses returned by the service.
 - The service reads/writes `data/` (relative to the working directory) and the app
   **saves on close**. Run the GUI/CLI against a copy (`cp -r data /tmp/lib`) for manual
   checks.

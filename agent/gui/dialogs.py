@@ -101,6 +101,68 @@ class AddBookDialog(ctk.CTkToplevel):
         self.destroy()
 
 
+class AddUserDialog(ctk.CTkToplevel):
+    """Formulaire pop-up d'ajout d'un utilisateur (Library.addUser + verifyUserConflict)."""
+
+    def __init__(self, master, service, on_added=None):
+        super().__init__(master)
+        self.title("Ajouter un utilisateur")
+        self.service = service
+        self.on_added = on_added
+        self.resizable(False, False)
+
+        self.nom_var = tk.StringVar()
+        self.id_var = tk.StringVar()
+
+        self.grid_columnconfigure(1, weight=1)
+
+        ctk.CTkLabel(self, text="Nom").grid(row=0, column=0, sticky="w", padx=16, pady=(20, 4))
+        self.nom_entry = ctk.CTkEntry(self, textvariable=self.nom_var, width=260)
+        self.nom_entry.grid(row=0, column=1, sticky="ew", padx=16, pady=(20, 4))
+
+        ctk.CTkLabel(self, text="ID").grid(row=1, column=0, sticky="w", padx=16, pady=4)
+        self.id_entry = ctk.CTkEntry(self, textvariable=self.id_var, width=260)
+        self.id_entry.grid(row=1, column=1, sticky="ew", padx=16, pady=4)
+
+        boutons = ctk.CTkFrame(self, fg_color="transparent")
+        boutons.grid(row=2, column=0, columnspan=2, sticky="e", padx=16, pady=(12, 16))
+        ctk.CTkButton(boutons, text="Annuler", width=110, fg_color="transparent",
+                      border_width=1, command=self._annuler).pack(side="left", padx=(0, 8))
+        ctk.CTkButton(boutons, text="Ajouter", width=110, command=self._soumettre).pack(side="left")
+
+        _rendre_modale(self, master)
+        self.nom_entry.focus_set()
+        self.bind("<Return>", lambda _event: self._soumettre())
+        self.bind("<Escape>", lambda _event: self._annuler())
+
+    def _soumettre(self):
+        nom = self.nom_var.get().strip()
+        user_id = self.id_var.get().strip()
+
+        if not nom or not user_id:
+            show_failure(
+                "Champs incomplets",
+                "Le nom et l'ID sont obligatoires.",
+                parent=self,
+            )
+            return
+
+        if not self.service.add_user(nom, user_id):
+            show_failure(
+                "Ajout impossible",
+                "L'utilisateur n'a pas pu être ajouté : ID déjà utilisé.",
+                parent=self,
+            )
+            return
+
+        self.destroy()
+        if self.on_added is not None:
+            self.on_added()
+
+    def _annuler(self):
+        self.destroy()
+
+
 class ConfirmDeleteDialog(ctk.CTkToplevel):
     """Pop-up de confirmation de suppression (Library.removeBook)."""
 
