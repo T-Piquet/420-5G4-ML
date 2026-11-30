@@ -1,4 +1,5 @@
 import customtkinter as ctk
+import tkinter as tk
 
 ctk.set_appearance_mode("System")
 app = ctk.CTk()
@@ -6,7 +7,9 @@ app.title("Bibliothèque")
 app.geometry("500x430")
 
 books = []
+users = []
 status_text = ctk.StringVar(value="")
+user_status_text = ctk.StringVar(value="")
 stats_text = ctk.StringVar(value="")
 disponibles_text = ctk.StringVar(value="Livres disponibles : 0 (0 %)")
 indisponibles_text = ctk.StringVar(value="Livres non disponibles : 0 (0 %)")
@@ -71,7 +74,7 @@ def add_book():
     a = author_entry.get().strip()
     i = isbn_entry.get().strip()
     if t and a and i:
-        books.append((t, a, i, True))
+        books.append((t, a, i, True, ""))
         status_text.set("Ajouté !")
         update_stats()
         search_books()
@@ -79,7 +82,60 @@ def add_book():
         author_entry.delete(0, "end")
         isbn_entry.delete(0, "end")
 
-ctk.CTkLabel(app, text="Bibliothèque", font=ctk.CTkFont(size=20, weight="bold")).pack(pady=(16, 0))
+
+def update_users():
+    for widget in users_frame.winfo_children():
+        widget.destroy()
+    if not users:
+        ctk.CTkLabel(users_frame, text="Aucun utilisateur ajouté.", justify="left").pack(anchor="w")
+        return
+    for user in users:
+        ctk.CTkLabel(users_frame, text=f"{user[0]} — {user[1]}", justify="left", wraplength=400).pack(anchor="w", pady=2)
+
+
+def add_user():
+    nom = name_entry.get().strip()
+    identifiant = user_id_entry.get().strip()
+    if not nom or not identifiant:
+        user_status_text.set("Nom et ID requis.")
+        return
+    if any(user[1] == identifiant for user in users):
+        user_status_text.set("Cet ID existe déjà.")
+        return
+    users.append((nom, identifiant))
+    user_status_text.set("Ajouté !")
+    name_entry.delete(0, "end")
+    user_id_entry.delete(0, "end")
+    update_users()
+
+
+def return_book():
+    dialog = ctk.CTkInputDialog(text="ISBN du livre à retourner :", title="Retourner un livre")
+    isbn = dialog.get_input()
+    if not isbn:
+        return
+
+    isbn = isbn.strip()
+    for index, book in enumerate(books):
+        if book[2] == isbn:
+            if book[3]:
+                tk.messagebox.showinfo("Retour de livre", "Ce livre est déjà disponible.")
+                return
+            books[index] = (book[0], book[1], book[2], True, "")
+            update_stats()
+            search_books()
+            tk.messagebox.showinfo("Retour de livre", "Livre retourné avec succès !")
+            return
+
+    tk.messagebox.showerror("Retour de livre", "Livre introuvable.")
+
+
+header = ctk.CTkFrame(app, fg_color="transparent")
+header.pack(fill="x", padx=16, pady=(16, 0))
+header.grid_columnconfigure(0, weight=1)
+header.grid_columnconfigure(2, weight=1)
+ctk.CTkLabel(header, text="Bibliothèque", font=ctk.CTkFont(size=20, weight="bold")).grid(row=0, column=1)
+ctk.CTkButton(header, text="Retourner un livre", command=return_book).grid(row=0, column=2, sticky="e")
 
 tabview = ctk.CTkTabview(app)
 tabview.pack(padx=16, pady=(8, 16), fill="both", expand=True)
@@ -87,6 +143,7 @@ tabview.pack(padx=16, pady=(8, 16), fill="both", expand=True)
 add_tab = tabview.add("Ajout d'un livre")
 stats_tab = tabview.add("Statistiques")
 search_tab = tabview.add("Recherche")
+users_tab = tabview.add("Utilisateurs")
 
 container = ctk.CTkFrame(add_tab, fg_color="white")
 container.pack(padx=12, pady=12, fill="both", expand=True)
@@ -135,7 +192,27 @@ ctk.CTkButton(search_tab, text="Rechercher", command=search_books).pack(anchor="
 search_results_frame = ctk.CTkFrame(search_tab, fg_color="transparent")
 search_results_frame.pack(fill="x", padx=16, pady=(8, 16))
 
+users_container = ctk.CTkFrame(users_tab, fg_color="white")
+users_container.pack(padx=12, pady=12, fill="both", expand=True)
+
+ctk.CTkButton(users_container, text="Ajouter un utilisateur", command=add_user).pack(anchor="e", padx=12, pady=(12, 0))
+
+ctk.CTkLabel(users_container, text="Nom").pack(anchor="w", padx=12, pady=(12, 0))
+name_entry = ctk.CTkEntry(users_container, placeholder_text="Ex : Marie Dubois")
+name_entry.pack(padx=12, pady=(4, 0), fill="x")
+
+ctk.CTkLabel(users_container, text="ID utilisateur").pack(anchor="w", padx=12, pady=(10, 0))
+user_id_entry = ctk.CTkEntry(users_container, placeholder_text="Ex : USR001")
+user_id_entry.pack(padx=12, pady=(4, 0), fill="x")
+
+ctk.CTkLabel(users_container, textvariable=user_status_text).pack(anchor="w", padx=12, pady=(10, 0))
+
+ctk.CTkLabel(users_container, text="Utilisateurs").pack(anchor="w", padx=12, pady=(12, 0))
+users_frame = ctk.CTkFrame(users_container, fg_color="transparent")
+users_frame.pack(fill="both", padx=12, pady=(4, 12), expand=True)
+
 update_stats()
 search_books()
+update_users()
 
 app.mainloop()
