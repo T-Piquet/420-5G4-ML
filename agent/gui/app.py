@@ -1,6 +1,8 @@
 import customtkinter as ctk
 from tkinter import messagebox
 
+from gui.books_view import BooksView
+
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
@@ -97,14 +99,23 @@ class LibraryApp(ctk.CTk):
 
         self.views = {}
         for name in NAV_ITEMS:
-            self.views[name] = PlaceholderView(
-                self.content, name, DESCRIPTIONS[name]
-            )
+            if name == "Livres":
+                self.views[name] = BooksView(self.content, self.service)
+            else:
+                self.views[name] = PlaceholderView(
+                    self.content, name, DESCRIPTIONS[name]
+                )
 
     def show_view(self, name):
         self.current_view = name
-        self.views[name].grid(row=0, column=0, sticky="nsew")
-        self.views[name].tkraise()
+        view = self.views[name]
+        view.grid(row=0, column=0, sticky="nsew")
+        view.tkraise()
+
+        # Rafraîchit les vues qui exposent une méthode refresh().
+        refresh = getattr(view, "refresh", None)
+        if callable(refresh):
+            refresh()
 
         for view_name, button in self.nav_buttons.items():
             selected = view_name == name
