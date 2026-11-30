@@ -11,6 +11,7 @@ stats_text = ctk.StringVar(value="")
 disponibles_text = ctk.StringVar(value="Livres disponibles : 0 (0 %)")
 indisponibles_text = ctk.StringVar(value="Livres non disponibles : 0 (0 %)")
 search_criteria = ctk.StringVar(value="Titre")
+availability_filter = ctk.StringVar(value="Tous")
 
 
 def update_stats():
@@ -42,6 +43,10 @@ def search_books():
     else:
         resultats = books
         message = "Aucun livre ajouté."
+
+    if availability_filter.get() == "Disponibles":
+        resultats = [book for book in resultats if book[3]]
+        message = "Aucun livre disponible."
 
     if not resultats:
         show_search_message(message)
@@ -114,8 +119,13 @@ progress_indisponibles = ctk.CTkProgressBar(stats_tab, progress_color="#F45B5B")
 progress_indisponibles.set(0)
 progress_indisponibles.pack(fill="x", padx=16, pady=(4, 16))
 
-ctk.CTkLabel(search_tab, text="Chercher par").pack(anchor="w", padx=16, pady=(16, 0))
-ctk.CTkOptionMenu(search_tab, variable=search_criteria, values=["Titre", "Auteur"]).pack(anchor="w", padx=16, pady=(4, 8))
+filtres = ctk.CTkFrame(search_tab, fg_color="transparent")
+filtres.pack(fill="x", padx=16, pady=(16, 0))
+
+ctk.CTkLabel(filtres, text="Chercher par").pack(side="left")
+ctk.CTkOptionMenu(filtres, variable=search_criteria, values=["Titre", "Auteur"], command=lambda _: search_books()).pack(side="left", padx=(8, 16))
+ctk.CTkLabel(filtres, text="Disponibilité").pack(side="left")
+ctk.CTkOptionMenu(filtres, variable=availability_filter, values=["Tous", "Disponibles"], command=lambda _: search_books()).pack(side="left", padx=(8, 0))
 
 search_entry = ctk.CTkEntry(search_tab, placeholder_text="Titre ou auteur à rechercher")
 search_entry.pack(padx=16, pady=(4, 8), fill="x")
