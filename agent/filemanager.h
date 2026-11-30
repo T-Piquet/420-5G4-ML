@@ -2,6 +2,7 @@
 #define FILEMANAGER_H
 
 #include <string>
+#include <vector>
 
 #include "library.h"
 
@@ -34,7 +35,7 @@ public:
     
     // Utility methods
     bool fileExists(const string& filename);
-    void createBackup();
+    vector<string> createBackup();
     string getLastError() const;
 
     // Import/Export

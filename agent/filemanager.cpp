@@ -201,16 +201,62 @@ string FileManager::getLastError() const {
 }
 
 // Create backup
-void FileManager::createBackup() {
-    if (fileExists(booksFileName)) {
-        filesystem::copy_file(booksFileName, booksFileName + ".backup");
+vector<string> FileManager::createBackup() {
+    lastError.clear();
+
+    // Horodatage commun aux deux fichiers : MM_DD_YY_HHMMSS.
+    time_t timestamp;
+    char output[50];
+    struct tm *datetime;
+
+    time(&timestamp);
+    datetime = localtime(&timestamp);
+    strftime(output, 50, "%m_%d_%y_%H%M%S", datetime);
+
+    vector<string> backups;
+    const vector<string> sources = {booksFileName, usersFileName};
+
+    for (const string &source : sources) {
+        if (!fileExists(source)) {
+            continue;
+        }
+
+        filesystem::path sourcePath(source);
+        filesystem::path base = sourcePath.parent_path() /
+            (sourcePath.stem().string() + "_" + output);
+
+        // Éviter d'écraser une sauvegarde existante.
+        filesystem::path destination = base.string() + ".backup";
+        int suffix = 1;
+        error_code existsError;
+        while (filesystem::exists(destination, existsError)) {
+            destination = base.string() + "_" + to_string(suffix) + ".backup";
+            suffix++;
+        }
+
+        error_code ec;
+        filesystem::copy_file(sourcePath, destination,
+                              filesystem::copy_options::none, ec);
+        if (ec) {
+            lastError = "Impossible de sauvegarder " + source + " : " + ec.message();
+            cout << "Erreur : " << lastError << "\n";
+            return {};
+        }
+
+        backups.push_back(destination.string());
     }
-    
-    if (fileExists(usersFileName)) {
-        filesystem::copy_file(usersFileName, usersFileName + ".backup");
+
+    if (backups.empty()) {
+        lastError = "Aucun fichier à sauvegarder.";
+        cout << "Erreur : " << lastError << "\n";
+        return {};
     }
-    
-    cout << "Fichiers de sauvegarde créés.\n";
+
+    for (const string &backup : backups) {
+        cout << "Sauvegarde créée : " << backup << "\n";
+    }
+
+    return backups;
 }
 
 // Import Books by CSV

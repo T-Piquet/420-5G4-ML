@@ -1,3 +1,6 @@
+from pathlib import Path
+
+
 def test_add_and_list_book(service):
     assert service.add_book("L'Étranger", "Albert Camus", "111")
 
@@ -186,6 +189,22 @@ def test_successful_import_clears_last_error(service, tmp_path):
 
     assert service.import_books(books_csv) == 1
     assert service.last_error() == ""
+
+
+def test_backup_is_dated_and_includes_unsaved_changes(service, tmp_path):
+    assert service.add_book("Livre", "Auteur", "111")
+
+    backups = service.backup()
+    assert len(backups) == 2
+
+    book_backup = next(Path(p) for p in backups if Path(p).name.startswith("books_"))
+    assert book_backup.parent == tmp_path
+    assert book_backup.suffix == ".backup"
+    assert "111" in book_backup.read_text(encoding="utf-8")
+
+    second = service.backup()
+    assert len(second) == 2
+    assert set(backups).isdisjoint(second)
 
 
 def test_save_and_load_round_trip(service, tmp_path):

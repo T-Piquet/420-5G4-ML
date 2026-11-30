@@ -1,5 +1,6 @@
 """Vue « Données » : import/export CSV (filedialog) et création d'une sauvegarde."""
 
+from pathlib import Path
 from tkinter import filedialog
 
 import customtkinter as ctk
@@ -53,8 +54,8 @@ class DataView(ctk.CTkFrame):
 
         carte = self._build_card(
             4, "Sauvegarde",
-            "Crée une copie de books.txt et users.txt (fichiers .backup) dans le dossier de "
-            "données. Une sauvegarde précédente est remplacée.")
+            "Crée une copie datée de books.txt et users.txt (fichiers .backup) dans le "
+            "dossier de données. Les sauvegardes précédentes sont conservées.")
         self._add_button(carte, "Créer une sauvegarde", self._on_backup)
 
     # --- Construction de l'interface ---
@@ -181,11 +182,13 @@ class DataView(ctk.CTkFrame):
     # --- Actions : sauvegarde ---
 
     def _on_backup(self):
-        """Crée une copie de sauvegarde des données (FileManager.createBackup)."""
-        if self.service.backup():
+        """Crée une copie datée des données (FileManager.createBackup)."""
+        backups = self.service.backup()
+        if backups:
+            noms = ", ".join(Path(chemin).name for chemin in backups)
             dialogs.show_success(
                 "Sauvegarde",
-                "Copie de sauvegarde créée.",
+                f"Copie de sauvegarde créée : {noms}.",
                 parent=self.winfo_toplevel(),
             )
         else:

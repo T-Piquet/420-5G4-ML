@@ -10,7 +10,6 @@ from gui.models import BookView, Stats, UserView
 class LibraryService:
     def __init__(self, data_dir="data"):
         data_dir = Path(data_dir)
-        self._data_dir = data_dir
         self._library = core.Library()
         self._file_manager = core.FileManager(
             str(data_dir / "books.txt"),
@@ -90,15 +89,13 @@ class LibraryService:
         return self._file_manager.save_users_to_csv(self._library, str(directory))
 
     def backup(self):
+        # Sauvegarder d'abord : la copie doit inclure les changements en mémoire.
+        if not self.save():
+            return []
         try:
-            # Le C++ createBackup() copie sans écraser : on retire une sauvegarde
-            # précédente pour rendre l'appel idempotent.
-            for name in ("books.txt.backup", "users.txt.backup"):
-                (self._data_dir / name).unlink(missing_ok=True)
-            self._file_manager.create_backup()
-            return True
+            return self._file_manager.create_backup()
         except Exception:
-            return False
+            return []
 
     def save(self):
         return self._file_manager.save_library_data(self._library)
