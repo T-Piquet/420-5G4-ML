@@ -80,6 +80,9 @@ class LibraryService:
     def import_users(self, csv_path):
         return self._file_manager.import_users_csv(self._library, str(csv_path))
 
+    def last_error(self):
+        return self._file_manager.get_last_error()
+
     def export_books(self, directory):
         return self._file_manager.save_books_to_csv(self._library, str(directory))
 

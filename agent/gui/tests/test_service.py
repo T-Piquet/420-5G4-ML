@@ -88,6 +88,8 @@ def test_import_books_is_atomic_on_conflict(service, tmp_path):
 
     assert service.import_books(books_csv) == 0
     assert [book.isbn for book in service.list_books()] == ["999"]
+    assert "Ligne 3" in service.last_error()
+    assert "999" in service.last_error()
 
 
 def test_import_users_is_atomic_on_conflict(service, tmp_path):
@@ -103,6 +105,8 @@ def test_import_users_is_atomic_on_conflict(service, tmp_path):
 
     assert service.import_users(users_csv) == 0
     assert [user.user_id for user in service.list_users()] == ["u1"]
+    assert "Ligne 3" in service.last_error()
+    assert "u1" in service.last_error()
 
 
 def test_import_rejects_duplicate_books_within_file(service, tmp_path):
@@ -116,6 +120,8 @@ def test_import_rejects_duplicate_books_within_file(service, tmp_path):
 
     assert service.import_books(books_csv) == 0
     assert service.list_books() == []
+    assert "Ligne 3" in service.last_error()
+    assert "doublon" in service.last_error()
 
 
 def test_import_rejects_duplicate_users_within_file(service, tmp_path):
@@ -129,6 +135,8 @@ def test_import_rejects_duplicate_users_within_file(service, tmp_path):
 
     assert service.import_users(users_csv) == 0
     assert service.list_users() == []
+    assert "Ligne 3" in service.last_error()
+    assert "doublon" in service.last_error()
 
 
 def test_import_rejects_book_borrowed_twice_in_file(service, tmp_path):
@@ -145,6 +153,39 @@ def test_import_rejects_book_borrowed_twice_in_file(service, tmp_path):
     assert service.import_users(users_csv) == 0
     assert service.list_users() == []
     assert service.list_books()[0].is_available is True
+    assert "Ligne 3" in service.last_error()
+    assert "déjà emprunté" in service.last_error()
+
+
+def test_import_reports_unreadable_file(service, tmp_path):
+    assert service.import_books(tmp_path / "missing.csv") == 0
+    assert "Impossible d'ouvrir" in service.last_error()
+
+
+def test_import_reports_empty_file(service, tmp_path):
+    books_csv = tmp_path / "empty_books.csv"
+    books_csv.write_text(
+        "title,author,isbn,isAvailable,borrowerId,\n",
+        encoding="utf-8",
+    )
+
+    assert service.import_books(books_csv) == 0
+    assert "Aucun livre" in service.last_error()
+
+
+def test_successful_import_clears_last_error(service, tmp_path):
+    assert service.import_books(tmp_path / "missing.csv") == 0
+    assert service.last_error()
+
+    books_csv = tmp_path / "good_books.csv"
+    books_csv.write_text(
+        "title,author,isbn,isAvailable,borrowerId,\n"
+        "Livre,Auteur,111,1,\n",
+        encoding="utf-8",
+    )
+
+    assert service.import_books(books_csv) == 1
+    assert service.last_error() == ""
 
 
 def test_save_and_load_round_trip(service, tmp_path):

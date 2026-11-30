@@ -59,7 +59,8 @@ pytest -q                                 # GUI service tests (gui/tests/)
 - Binding quirks: list getters return **copies**; `Book()` has no default constructor in
   Python; `add_book` and `create_backup` return `None` (use `verify_book_conflict` /
   `verify_user_conflict` before adding); the C++ still prints to stdout, the service
-  ignores it and relies on the `bool`/`int` returns.
+  ignores it and relies on the `bool`/`int` returns and `get_last_error` for the precise
+  validation/import message.
 - customtkinter: never name a method `_apply_appearance_mode` in a widget — it is an
   internal color helper (overriding it turned a frame background light gray). Use
   `_set_appearance_mode` for theme-change hooks.

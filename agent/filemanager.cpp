@@ -14,6 +14,13 @@ using namespace std;
 FileManager::FileManager(const string& booksFile, const string& usersFile)
     : booksFileName(booksFile), usersFileName(usersFile) {}
 
+// Enregistre et affiche un message d'erreur.
+bool FileManager::fail(const string& message) {
+    lastError = message;
+    cout << "\nErreur : " << message << endl;
+    return false;
+}
+
 // Save all library data
 bool FileManager::saveLibraryData(Library& library) {
     if (booksFileName.empty() || usersFileName.empty()) {
@@ -188,6 +195,11 @@ bool FileManager::fileExists(const string& filename) {
     return file.good();
 }
 
+// Get the last error message
+string FileManager::getLastError() const {
+    return lastError;
+}
+
 // Create backup
 void FileManager::createBackup() {
     if (fileExists(booksFileName)) {
@@ -203,10 +215,12 @@ void FileManager::createBackup() {
 
 // Import Books by CSV
 int FileManager::importBooksCSV(Library &library, string csvPath) {
+  lastError.clear();
   ifstream file(csvPath);
 
   if (!file.is_open()) {
-    cout << "Erreur : Impossible d'ouvrir le fichier de livres (" + csvPath + ").\n";
+    lastError = "Impossible d'ouvrir le fichier de livres (" + csvPath + ").";
+    cout << "Erreur : " << lastError << "\n";
     return 0;
   }
 
@@ -233,6 +247,8 @@ int FileManager::importBooksCSV(Library &library, string csvPath) {
     book.fromCSV(line);
 
     if (!verifyBookConflict(library, book)) {
+      const string reason = lastError;
+      lastError = "Ligne " + to_string(lineNumber) + " : " + reason;
       cout << csvPath << ":" << "Ligne " << lineNumber << endl;
       cout << "Import interrompu : aucun livre ajouté." << endl;
       return 0;
@@ -241,12 +257,20 @@ int FileManager::importBooksCSV(Library &library, string csvPath) {
     // Doublons internes au fichier : verifyBookConflict ne voit que la bibliothèque.
     if (!isbns.insert(book.getISBN()).second ||
         !titleAuthors.insert(make_pair(book.getTitle(), book.getAuthor())).second) {
+      const string reason = "livre en doublon dans le fichier.";
+      lastError = "Ligne " + to_string(lineNumber) + " : " + reason;
       cout << csvPath << ":" << "Ligne " << lineNumber << endl;
-      cout << "Import interrompu : livre en doublon dans le fichier." << endl;
+      cout << "Import interrompu : " << reason << endl;
       return 0;
     }
 
     booksToAdd.push_back(book);
+  }
+
+  if (booksToAdd.empty()) {
+    lastError = "Aucun livre à importer dans le fichier.";
+    cout << lastError << endl;
+    return 0;
   }
 
   // Deuxième passe : appliquer l'import seulement si toutes les lignes sont valides.
@@ -267,10 +291,12 @@ int FileManager::importBooksCSV(Library &library, string csvPath) {
 
 // Import Users by CSV
 int FileManager::importUsersCSV(Library &library, string csvPath) {
+  lastError.clear();
   ifstream file(csvPath);
 
   if (!file.is_open()) {
-    cout << "Erreur : Impossible d'ouvrir le fichier d'utilisateurs (" + csvPath + ").\n";
+    lastError = "Impossible d'ouvrir le fichier d'utilisateurs (" + csvPath + ").";
+    cout << "Erreur : " << lastError << "\n";
     return 0;
   }
 
@@ -297,6 +323,8 @@ int FileManager::importUsersCSV(Library &library, string csvPath) {
     user.fromCSV(line);
 
     if (!verifyUserConflict(library, user)) {
+      const string reason = lastError;
+      lastError = "Ligne " + to_string(lineNumber) + " : " + reason;
       cout << csvPath << ":" << "Ligne " << lineNumber << endl;
       cout << "Import interrompu : aucun utilisateur ajouté." << endl;
       return 0;
@@ -304,20 +332,30 @@ int FileManager::importUsersCSV(Library &library, string csvPath) {
 
     // Doublons internes au fichier : verifyUserConflict ne voit que la bibliothèque.
     if (!userIds.insert(user.getUserId()).second) {
+      const string reason = "utilisateur en doublon dans le fichier.";
+      lastError = "Ligne " + to_string(lineNumber) + " : " + reason;
       cout << csvPath << ":" << "Ligne " << lineNumber << endl;
-      cout << "Import interrompu : utilisateur en doublon dans le fichier." << endl;
+      cout << "Import interrompu : " << reason << endl;
       return 0;
     }
 
     for (const string &isbn : user.getBorrowedBooks()) {
       if (!borrowedIsbns.insert(isbn).second) {
+        const string reason = "livre déjà emprunté dans le fichier.";
+        lastError = "Ligne " + to_string(lineNumber) + " : " + reason;
         cout << csvPath << ":" << "Ligne " << lineNumber << endl;
-        cout << "Import interrompu : livre déjà emprunté dans le fichier." << endl;
+        cout << "Import interrompu : " << reason << endl;
         return 0;
       }
     }
 
     usersToAdd.push_back(user);
+  }
+
+  if (usersToAdd.empty()) {
+    lastError = "Aucun utilisateur à importer dans le fichier.";
+    cout << lastError << endl;
+    return 0;
   }
 
   // Deuxième passe : appliquer l'import seulement si toutes les lignes sont valides.
@@ -337,82 +375,78 @@ int FileManager::importUsersCSV(Library &library, string csvPath) {
 }
 
 bool FileManager::verifyBookConflict(Library &library, Book& book) {
+  lastError.clear();
+
   string title = book.getTitle();
   string author = book.getAuthor();
   string isbn = book.getISBN();
   bool isAvailable = book.getAvailability();
   string borrowerId = book.getBorrowerId();
 
-  // Check for empty fields
+  // Vérifier les champs obligatoires.
   if (title.empty() || author.empty() || isbn.empty()) {
-    cout << "\nErreur : Tous les champs sont requis. Veuillez réessayer." << endl;
-    return false;
+    return fail("Tous les champs sont requis. Veuillez réessayer.");
   }
 
-  // Check unique ISBN
+  // Vérifier l'unicité de l'ISBN.
   if (library.findBookByISBN(isbn)) {
-    cout << "\nErreur : Un livre avec l'ISBN " << isbn << " existe déjà. " << endl;
-    return false;
+    return fail("Un livre avec l'ISBN " + isbn + " existe déjà.");
   }
 
-  // Check unique title + author
+  // Vérifier l'unicité du titre et de l'auteur.
   for (Book *b : library.searchBooksByTitle(title)) {
     if (b->getAuthor() == author) {
-      cout << "\nErreur : Un livre de titre (" << title
-           << ") de l'auteur (" + author + ") existe déjà." << endl;
-      return false;
+      return fail("Un livre de titre (" + title +
+                  ") de l'auteur (" + author + ") existe déjà.");
     }
   }
 
-  // Check for borrower ID + Availablity mismatch
+  // Vérifier la cohérence entre la disponibilité et l'emprunteur.
   if (isAvailable && borrowerId != "") {
-    cout << "\nErreur: Le livre '" << title << "' est marqué comme disponible alors qu'il est emprunté" << endl;
-    return false;
+    return fail("Le livre '" + title +
+                "' est marqué comme disponible alors qu'il est emprunté.");
   }
 
   if (!isAvailable && borrowerId == "") {
-    cout << "\nErreur: Le livre '" << title << "' est marqué comme indisponbile alors qu'il n'est pas emprunté" << endl;
-    return false;
+    return fail("Le livre '" + title +
+                "' est marqué comme indisponible alors qu'il n'est pas emprunté.");
   }
 
-  // Check for existing users
-  if (borrowerId != "" && library.findUserById(borrowerId) == NULL) {
-    cout << "\nErreur: L'utilisateur " << borrowerId << " n'existe pas" << endl;
-    return false;
+  // Vérifier que l'emprunteur existe.
+  if (borrowerId != "" && library.findUserById(borrowerId) == nullptr) {
+    return fail("L'utilisateur " + borrowerId + " n'existe pas.");
   }
 
   return true;
 }
 
 bool FileManager::verifyUserConflict(Library &library, User &user) {
+  lastError.clear();
+
   string name = user.getName();
   string userId = user.getUserId();
   vector<string> borrowedBooks = user.getBorrowedBooks();
 
-  // Check for empty fields
+  // Vérifier les champs obligatoires.
   if (name.empty() || userId.empty()) {
-    cout << "\nErreur : Tous les champs sont requis. Veuillez réessayer." << endl;
-    return false;
+    return fail("Tous les champs sont requis. Veuillez réessayer.");
   }
 
-  // Check unique user ID
+  // Vérifier l'unicité de l'ID utilisateur.
   if (library.findUserById(userId)) {
-    cout << "\nErreur : Un utilisateur avec l'ID " << userId << " existe déjà. " << endl;
-    return false;
+    return fail("Un utilisateur avec l'ID " + userId + " existe déjà.");
   }
 
   for (const string &isbn : borrowedBooks) {
-    // Check for existing books
+    // Vérifier que le livre existe.
     Book *book = library.findBookByISBN(isbn);
-    if (book == NULL) {
-      cout << "\nErreur: Le livre avec l'ISBN " << isbn << " n'existe pas" << endl;
-      return false;
+    if (book == nullptr) {
+      return fail("Le livre avec l'ISBN " + isbn + " n'existe pas.");
     }
 
-    // Check for borrowed book + Availablity mismatch
+    // Vérifier que le livre est disponible.
     if (!book->getAvailability()) {
-      cout << "\nErreur: Le livre '" << book->getTitle() << "' est déjà emprunté" << endl;
-      return false;
+      return fail("Le livre '" + book->getTitle() + "' est déjà emprunté.");
     }
   }
 

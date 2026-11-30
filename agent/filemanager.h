@@ -11,6 +11,10 @@ class FileManager {
 private:
     string booksFileName;
     string usersFileName;
+    string lastError;
+
+    // Enregistre et affiche un message d'erreur.
+    bool fail(const string& message);
 
 public:
     // Constructor
@@ -31,6 +35,7 @@ public:
     // Utility methods
     bool fileExists(const string& filename);
     void createBackup();
+    string getLastError() const;
 
     // Import/Export
     int importBooksCSV(Library& library, string csvPath);

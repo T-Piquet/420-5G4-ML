@@ -104,11 +104,10 @@ class DataView(ctk.CTkFrame):
                 parent=self.winfo_toplevel(),
             )
         else:
-            dialogs.show_failure(
-                "Import échoué",
-                "Aucun livre importé : fichier illisible ou conflit détecté.",
-                parent=self.winfo_toplevel(),
+            message = self.service.last_error() or (
+                "Aucun livre importé : fichier illisible ou conflit détecté."
             )
+            dialogs.show_failure("Import échoué", message, parent=self.winfo_toplevel())
 
     def _on_import_users(self):
         """Choisit un CSV d'utilisateurs (filedialog) et appelle FileManager.importUsersCSV."""
@@ -128,11 +127,10 @@ class DataView(ctk.CTkFrame):
                 parent=self.winfo_toplevel(),
             )
         else:
-            dialogs.show_failure(
-                "Import échoué",
-                "Aucun utilisateur importé : fichier illisible ou conflit détecté.",
-                parent=self.winfo_toplevel(),
+            message = self.service.last_error() or (
+                "Aucun utilisateur importé : fichier illisible ou conflit détecté."
             )
+            dialogs.show_failure("Import échoué", message, parent=self.winfo_toplevel())
 
     # --- Actions : export CSV ---
 

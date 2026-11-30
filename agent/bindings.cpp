@@ -99,6 +99,7 @@ PYBIND11_MODULE(bibliotheque_core, m) {
         .def("save_library_data", &FileManager::saveLibraryData)
         .def("load_library_data", &FileManager::loadLibraryData)
         .def("create_backup", &FileManager::createBackup)
+        .def("get_last_error", &FileManager::getLastError)
         .def("import_books_csv", &FileManager::importBooksCSV)
         .def("import_users_csv", &FileManager::importUsersCSV)
         .def("save_books_to_csv", &FileManager::saveBooksToCSV)
