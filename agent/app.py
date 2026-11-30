@@ -8,15 +8,22 @@ app.geometry("500x430")
 books = []
 status_text = ctk.StringVar(value="")
 stats_text = ctk.StringVar(value="")
+disponibles_text = ctk.StringVar(value="Livres disponibles : 0 (0 %)")
+indisponibles_text = ctk.StringVar(value="Livres non disponibles : 0 (0 %)")
 
 
 def update_stats():
+    total = len(books)
     disponibles = sum(1 for book in books if book[3])
-    stats_text.set(
-        f"Total des livres : {len(books)}\n"
-        f"Livres disponibles : {disponibles}\n"
-        f"Livres non disponibles : {len(books) - disponibles}"
-    )
+    indisponibles = total - disponibles
+    ratio_disponibles = disponibles / total if total else 0
+    ratio_indisponibles = indisponibles / total if total else 0
+
+    stats_text.set(f"Total des livres : {total}")
+    disponibles_text.set(f"Livres disponibles : {disponibles} ({ratio_disponibles:.0%})")
+    indisponibles_text.set(f"Livres non disponibles : {indisponibles} ({ratio_indisponibles:.0%})")
+    progress_disponibles.set(ratio_disponibles)
+    progress_indisponibles.set(ratio_indisponibles)
 
 
 def add_book():
@@ -58,7 +65,17 @@ isbn_entry.pack(padx=12, pady=(4, 0), fill="x")
 
 ctk.CTkLabel(container, textvariable=status_text).pack(anchor="w", padx=12, pady=(10, 0))
 
-ctk.CTkLabel(stats_tab, textvariable=stats_text, justify="left", wraplength=440).pack(anchor="w", padx=16, pady=16)
+ctk.CTkLabel(stats_tab, textvariable=stats_text, justify="left", wraplength=440).pack(anchor="w", padx=16, pady=(16, 8))
+
+ctk.CTkLabel(stats_tab, textvariable=disponibles_text).pack(anchor="w", padx=16, pady=(8, 0))
+progress_disponibles = ctk.CTkProgressBar(stats_tab, progress_color="#2CC985")
+progress_disponibles.set(0)
+progress_disponibles.pack(fill="x", padx=16, pady=(4, 8))
+
+ctk.CTkLabel(stats_tab, textvariable=indisponibles_text).pack(anchor="w", padx=16, pady=(8, 0))
+progress_indisponibles = ctk.CTkProgressBar(stats_tab, progress_color="#F45B5B")
+progress_indisponibles.set(0)
+progress_indisponibles.pack(fill="x", padx=16, pady=(4, 16))
 
 update_stats()
 

@@ -21,11 +21,12 @@ L'interface CustomTkinter de l'ajout d'un livre est en place, avec un onglet pou
   - `ISBN` : `Ex : 978-2-1234-5678-9`
 - Les livres ajoutés sont enregistrés comme disponibles par défaut (`True`) ; la case à cocher a été retirée du formulaire.
 - Fonction `add_book()` : lecture des champs, ajout dans la liste `books`, vidage des champs, affichage de `Ajouté !` et mise à jour des statistiques.
-- Fonction `update_stats()` : total des livres, nombre de livres disponibles et nombre de livres non disponibles ; les sections de titres ont été retirées de l'onglet Statistiques.
+- Fonction `update_stats()` : total des livres, pourcentages et barres de progression pour les livres disponibles et non disponibles ; les sections de titres ont été retirées de l'onglet Statistiques.
 - Label de statut relié à `status_text` : vide au départ, puis `Ajouté !` après un ajout ; le total n'apparaît plus dans la page d'ajout.
 
 ## À corriger
 
+- Les livres ajoutés étant tous disponibles par défaut, la barre « non disponibles » reste à 0 % tant que la disponibilité ne peut pas être modifiée.
 - La logique d'ajout n'est pas encore reliée à la bibliothèque C++ ni à la sauvegarde des données.
 - Aucun test automatisé de l'interface n'est en place.
 - `customtkinter` n'est pas installé dans l'environnement courant ; seul `py_compile` a pu être vérifié.
