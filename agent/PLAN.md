@@ -61,8 +61,8 @@ the CLI still runs.
   remove, checkout, return, users, stats, CSV import/export, backup, and save.
 - Validate adds with `verifyBookConflict` / `verifyUserConflict`; use bool/int returns for
   success/failure; ignore C++ stdout.
-- Add `tests/conftest.py` (adds `build/python` and the workspace root to `sys.path`) and
-  `tests/test_service.py` with five tests.
+- Add `gui/tests/conftest.py` (adds `build/python` and the workspace root to `sys.path`) and
+  `gui/tests/test_service.py` with five tests.
 
 **Acceptance:** `pytest -q` passes.
 
@@ -103,7 +103,7 @@ the selection.
 
 ## Tests
 
-`tests/test_service.py` only:
+`gui/tests/test_service.py` only:
 
 1. add and list a book
 2. checkout and return
