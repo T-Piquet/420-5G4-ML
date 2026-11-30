@@ -13,6 +13,7 @@ L'interface CustomTkinter de la bibliothèque est en place, avec des onglets pou
 - Titre principal `Bibliothèque`, centré et en gras dans un en-tête, avec un bouton `Retourner un livre` à droite.
 - Fenêtre principale dimensionnée à `500x430`.
 - `CTkTabview` avec quatre onglets : `Ajout d'un livre`, `Statistiques`, `Recherche` et `Utilisateurs`.
+- Les onglets `Ajout d'un livre` et `Recherche` ont un fond gris pale `#E5E5E5` et un texte de la couleur de fond des onglets `Statistiques` et `Utilisateurs`, conservés après chaque changement d'onglet.
 - Conteneur blanc `CTkFrame` pour le formulaire dans l'onglet `Ajout d'un livre`.
 - Bouton `Ajouter un livre` placé au-dessus des champs, aligné à droite.
 - Trois champs avec sous-titre au-dessus et exemple dans le champ :

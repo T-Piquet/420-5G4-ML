@@ -177,7 +177,23 @@ header.grid_columnconfigure(2, weight=1)
 ctk.CTkLabel(header, text="Bibliothèque", font=ctk.CTkFont(size=20, weight="bold")).grid(row=0, column=1)
 ctk.CTkButton(header, text="Retourner un livre", command=return_book).grid(row=0, column=2, sticky="e")
 
-tabview = ctk.CTkTabview(app)
+ONGLETS_GRIS_PA = ("Ajout d'un livre", "Recherche")
+COULEUR_GRIS_PA = "#E5E5E5"
+
+
+def colorer_onglets():
+    couleur_texte = tabview._segmented_button._apply_appearance_mode(tabview._segmented_button._sb_unselected_color)
+    for nom in ONGLETS_GRIS_PA:
+        bouton = tabview._segmented_button._buttons_dict.get(nom)
+        if bouton:
+            bouton.configure(
+                fg_color=COULEUR_GRIS_PA,
+                hover_color=COULEUR_GRIS_PA,
+                text_color=couleur_texte,
+            )
+
+
+tabview = ctk.CTkTabview(app, command=colorer_onglets)
 tabview.pack(padx=16, pady=(8, 16), fill="both", expand=True)
 
 add_tab = tabview.add("Ajout d'un livre")
@@ -250,5 +266,6 @@ users_frame.pack(fill="both", padx=12, pady=(4, 12), expand=True)
 update_stats()
 search_books()
 update_users()
+colorer_onglets()
 
 app.mainloop()
