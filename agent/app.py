@@ -64,9 +64,14 @@ def search_books():
         if book[3]:
             ctk.CTkLabel(row, text="●", text_color="#2CC985", width=12).pack(side="left", padx=(0, 6))
         else:
-            ctk.CTkLabel(row, text="", width=12).pack(side="left", padx=(0, 6))
-        etat = "disponible" if book[3] else "non disponible"
-        ctk.CTkLabel(row, text=f"{book[0]} — {book[1]} ({etat})", justify="left", wraplength=400).pack(side="left")
+            ctk.CTkLabel(row, text="●", text_color="#F45B5B", width=12).pack(side="left", padx=(0, 6))
+        ctk.CTkLabel(row, text=f"{book[0]} — {book[1]}", justify="left", wraplength=300).pack(side="left", fill="x", expand=True)
+        ctk.CTkButton(
+            row,
+            text="Emprunter" if book[3] else "Emprunté",
+            state="normal" if book[3] else "disabled",
+            command=lambda isbn=book[2]: borrow_book(isbn),
+        ).pack(side="right", padx=(8, 0))
 
 
 def add_book():
@@ -93,19 +98,20 @@ def update_users():
         ctk.CTkLabel(users_frame, text=f"{user[0]} — {user[1]}", justify="left", wraplength=400).pack(anchor="w", pady=2)
 
 
+def generate_user_id():
+    numeros = [int(user[1][3:]) for user in users if user[1].startswith("USR") and user[1][3:].isdigit()]
+    return f"USR{max(numeros, default=0) + 1:03d}"
+
+
 def add_user():
     nom = name_entry.get().strip()
-    identifiant = user_id_entry.get().strip()
-    if not nom or not identifiant:
-        user_status_text.set("Nom et ID requis.")
+    if not nom:
+        user_status_text.set("Nom requis.")
         return
-    if any(user[1] == identifiant for user in users):
-        user_status_text.set("Cet ID existe déjà.")
-        return
+    identifiant = generate_user_id()
     users.append((nom, identifiant))
-    user_status_text.set("Ajouté !")
+    user_status_text.set(f"Ajouté ! ID : {identifiant}")
     name_entry.delete(0, "end")
-    user_id_entry.delete(0, "end")
     update_users()
 
 
@@ -128,6 +134,40 @@ def return_book():
             return
 
     tk.messagebox.showerror("Retour de livre", "Livre introuvable.")
+
+
+def borrow_book(isbn):
+    book = next((book for book in books if book[2] == isbn), None)
+    if not book:
+        tk.messagebox.showerror("Emprunt de livre", "Livre introuvable.")
+        return
+    if not book[3]:
+        tk.messagebox.showinfo("Emprunt de livre", "Ce livre est déjà emprunté.")
+        return
+
+    dialog = ctk.CTkInputDialog(text="3 derniers chiffres de l'ID utilisateur (ex : 001) :", title="Emprunter un livre")
+    saisie = dialog.get_input()
+    if not saisie:
+        return
+
+    saisie = saisie.strip().upper()
+    if saisie.isdigit():
+        identifiant = f"USR{saisie[-3:].zfill(3)}"
+    elif saisie.startswith("USR") and saisie[3:].isdigit():
+        identifiant = f"USR{saisie[3:][-3:].zfill(3)}"
+    else:
+        tk.messagebox.showerror("Emprunt de livre", "ID utilisateur invalide.")
+        return
+
+    if not any(user[1] == identifiant for user in users):
+        tk.messagebox.showerror("Emprunt de livre", "Utilisateur introuvable.")
+        return
+
+    index = books.index(book)
+    books[index] = (book[0], book[1], book[2], False, identifiant)
+    update_stats()
+    search_books()
+    tk.messagebox.showinfo("Emprunt de livre", "Livre emprunté avec succès !")
 
 
 header = ctk.CTkFrame(app, fg_color="transparent")
@@ -200,10 +240,6 @@ ctk.CTkButton(users_container, text="Ajouter un utilisateur", command=add_user).
 ctk.CTkLabel(users_container, text="Nom").pack(anchor="w", padx=12, pady=(12, 0))
 name_entry = ctk.CTkEntry(users_container, placeholder_text="Ex : Marie Dubois")
 name_entry.pack(padx=12, pady=(4, 0), fill="x")
-
-ctk.CTkLabel(users_container, text="ID utilisateur").pack(anchor="w", padx=12, pady=(10, 0))
-user_id_entry = ctk.CTkEntry(users_container, placeholder_text="Ex : USR001")
-user_id_entry.pack(padx=12, pady=(4, 0), fill="x")
 
 ctk.CTkLabel(users_container, textvariable=user_status_text).pack(anchor="w", padx=12, pady=(10, 0))
 

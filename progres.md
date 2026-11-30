@@ -22,15 +22,17 @@ L'interface CustomTkinter de la bibliothèque est en place, avec des onglets pou
 - Les livres ajoutés sont enregistrés comme `(titre, auteur, isbn, disponible, emprunteur)`, disponibles par défaut (`True`) et avec `emprunteur` vide ; la case à cocher a été retirée du formulaire.
 - Fonction `add_book()` : lecture des champs, ajout dans la liste `books`, vidage des champs, affichage de `Ajouté !`, mise à jour des statistiques et de la recherche.
 - Fonction `update_stats()` : total des livres, pourcentages et barres de progression pour les livres disponibles et non disponibles ; les sections de titres ont été retirées de l'onglet Statistiques.
-- Onglet `Recherche` : choix du critère `Titre` ou `Auteur` et filtre de disponibilité `Tous` / `Disponibles`, champ de recherche, bouton `Rechercher` et résultats avec titre, auteur et disponibilité ; champ vide = tous les livres, recherche = filtre par titre ou auteur, et un cercle vert `●` précède le titre des livres disponibles.
+- Onglet `Recherche` : choix du critère `Titre` ou `Auteur` et filtre de disponibilité `Tous` / `Disponibles`, champ de recherche, bouton `Rechercher` et résultats avec titre et auteur seulement ; champ vide = tous les livres, recherche = filtre par titre ou auteur, un cercle vert `●` précède le titre des livres disponibles, un cercle rouge `●` précède celui des livres empruntés, et un bouton `Emprunter` / `Emprunté` est affiché à côté de chaque livre.
 - Label de statut relié à `status_text` : vide au départ, puis `Ajouté !` après un ajout ; le total n'apparaît plus dans la page d'ajout.
-- Onglet `Utilisateurs` : formulaire avec `Nom` (`Ex : Marie Dubois`) et `ID utilisateur` (`Ex : USR001`), bouton `Ajouter un utilisateur`, statut dédié, et liste de tous les utilisateurs sous forme `Nom — ID`.
-- Fonction `add_user()` : exige nom et ID, refuse un ID déjà utilisé, vide les champs après ajout et rafraîchit la liste.
+- Onglet `Utilisateurs` : formulaire avec seulement `Nom` (`Ex : Marie Dubois`), bouton `Ajouter un utilisateur`, statut dédié, et liste de tous les utilisateurs sous forme `Nom — ID`.
+- Fonction `generate_user_id()` : attribue automatiquement l'ID sous la forme `USR001`, `USR002`, etc., en prenant le plus grand numéro existant + 1.
+- Fonction `add_user()` : exige le nom, génère l'ID automatiquement, affiche `Ajouté ! ID : USRxxx`, vide le champ et rafraîchit la liste.
 - Fonction `return_book()` : bouton dans l'en-tête, saisie de l'ISBN, remise à disponible et effacement de l'emprunteur, puis rafraîchissement des statistiques et de la recherche.
+- Fonction `borrow_book()` : bouton `Emprunter` dans chaque résultat, saisie des 3 derniers chiffres de l'ID (`001` devient `USR001`, `USR001` accepté aussi), vérification que l'utilisateur existe, passage du livre à non disponible, enregistrement de l'emprunteur et rafraîchissement des statistiques et de la recherche.
 
 ## À corriger
 
-- Les livres ajoutés étant tous disponibles par défaut et aucun emprunt n'étant possible depuis l'interface, la barre « non disponibles » reste à 0 %, le filtre `Disponibles` affiche tous les livres et le bouton `Retourner un livre` n'a pas d'effet visible sur ces livres.
+- Les livres ajoutés sont disponibles par défaut ; un emprunt nécessite un utilisateur déjà ajouté dans l'onglet `Utilisateurs` et ses 3 derniers chiffres d'ID.
 - Les ajouts de livres et d'utilisateurs ne sont pas encore reliés à la bibliothèque C++ ni à la sauvegarde des données.
 - Aucun test automatisé de l'interface n'est en place.
 - `customtkinter` n'est pas installé dans l'environnement courant ; seul `py_compile` a pu être vérifié.
