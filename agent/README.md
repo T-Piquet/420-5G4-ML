@@ -1,66 +1,73 @@
-> [!WARNING]
-> Répondre aux questions 1 & 2 avant la remise du TP.
+# Bibliothèque
 
-# Système de gestion de bibliothèque - TP C++ 420-5G4-A26
-Lapierre, Ian
+Application de gestion d'une bibliothèque personnelle : livres, utilisateurs, emprunts et retours.
+Le cœur est écrit en C++17. Il s'utilise en ligne de commande ou avec une interface graphique
+(Python, customtkinter) reliée au C++ par pybind11.
 
-## Fonctionnalités implémentées
-- [x] **Interface et Expérience Utilisateur:** Détection des doublons plus intelligente (même titre, auteur, ISBN).
-- [x] **Gestion des Données:** Import/Export CSV pour faciliter la gestion en lot (en plus du format actuel).
-- [x] **Journal d'activités:** Fichier de journal de l'application conservé au fur et à mesure des sessions.
-- [x] **Correction d'un bug:** Ne pas sauvegarder automatiquement à la sortie si --data-dir est absent.
+Lapierre, Ian - 420-5G4-A26, Atelier 3 : LLM agentique
 
-## Questions 
-### Question 1: C++
-> Expliquez en détails une fonctionnalité / notion dans le code que ne nous avons pas ou peu vu en cours. Montrez ici l’exemple sorti du code du projet.
+## Fonctionnalités
 
-Le "logging" présent dans l'application présente une panoplie de notions du langage C++ n'ayant pas été consacré énormément de temps en cours. Notamment:
-- La manipulation du temps (`<ctime>`)
-- L'écriture dans un fichier (`ofstream`)
-- Les enums
+- **Livres** : liste avec statut, recherche par titre et auteur, ajout, suppression, emprunt et
+  retour de plusieurs livres à la fois.
+- **Utilisateurs** : liste et ajout.
+- **Statistiques** : nombre d'utilisateurs, de livres disponibles et empruntés.
+- **Données** : import et export CSV, création d'une sauvegarde.
+- Sauvegarde automatique à la fermeture de la fenêtre.
+- Détection des doublons (ISBN, titre et auteur, ID d'utilisateur) et journal d'activités (`app.log`).
 
-Tout d'abord, la première étape du processus de journalisation dans le programme est l'organisation de la date. Grâce à la librairie standard `<ctime>`, nous allons chercher la date actuelle sous forme de timestamp. Celle-ci est alors insérée lorsque nous ouvrons le fichier de log avec l'outil de flux de sortie présent dans le cadre de `<sstream>`. Pour être capable de catégoriser les types de journaux, une énum `LogType` est déclarée. Elle contient l'ensemble des possibilités d'opérations nécessitant une journalisation. Le log est alors appellé de cette manière:
-```cpp
-    Logger logger("app.log");
-    logger.log(ADD_USER, name + "|" + userId); // ADD_USER = "AJOUT UTILISATEUR" dans l'enum
-```
+## Démarrage rapide
 
-Dans cet exemple, Le flux de sortie pointe vers le fichier `app.log` où nous trouverons cette nouvelle entrée de journal.
+Ouvrir le dossier dans VS Code puis **Reopen in Container** (le devcontainer fournit CMake, pybind11,
+Tk et Python avec customtkinter). Depuis le dossier du projet :
 
-### Question 2 : Options de développement possible
-> Proposez une solution plus adaptée pour la gestion de bibliothèque et faisant appel éventuellement à une technologie autre que le C++, et expliquez comment vous interfaceriez ça avec le C++. Quelle solution technologique utiliseriez vous ? Pensez au futur de cette bibliothèque à Alexandrie qui pourrait éventuellement contenir des millions de livres.
-
-Tout d'abord, il serait nécessaire de faire usage d'une base de données. L'état courant du stockage représente un réel danger à l'integrité des données. Notamment, il est impossible de s'assurer de la relations entre les entrées. Aussi, par la nature de la structure de l'application, une personne ayant accès à cette application a en main toutes les facettes administratives de celle-ci.
-
-Ma solution serait de découpler cette application en 3: l'interface graphique (frontend), le backend et la base de données. 
-
-- **Base de données:** PostgreSQL. Les clés étrangères et les contraintes d'unicité (ISBN, un seul emprunt actif par livre) garantissent l'intégrité des données. Les index permettent de gérer des millions de livres sans tout charger en mémoire.
-- **Backend:** Une API REST qui contient le "business logic" (les opérations). Elle est la seule à parler à la base de données.
-- **Frontend:** L'application C++ actuelle deviendrait un client de l'API. On garde son interface ou on peut la remplacer par une alternative comme Qt ou GTK.
-
-Ainsi, un site web ou une application mobile pourraient utiliser le même backend, et la base de données pourrait être remplacée sans toucher au client. Même sans backend, la base données reste et ne peux brûler comme la bibliothèque d'Alexandrie. :)
-
-## Construire le projet
-Voici les lignes de commandes pour compiler le projet:
 ```bash
-mkdir build
-cd build
-cmake ..
-make
+cmake -S . -B build && cmake --build build        # produit le CLI et le module Python
+PYTHONPATH=build/python python3 -m gui             # interface graphique
+./build/bibliotheque -d data                       # ligne de commande
+pytest -q                                          # tests du service Python
 ```
 
-## Répertoire data
-L'application nécessite un répertoire lui permettant de stocker les informations de la bibliothèque. Celui-ci doit contenir les fichiers suivants:
-- `books.txt` > Contient les livres.
-- `users.txt` > Contient les utilisateurs.
+- L'application lit et écrit `data/books.txt` et `data/users.txt` (le dossier doit exister).
+  Pour essayer sans modifier les exemples : `cp -r data /tmp/lib` puis utiliser ce dossier.
+- Si la fenêtre ne s'ouvre pas dans le conteneur, autoriser l'affichage sur l'hôte : `xhost +local:`.
 
-Pour initialiser votre répertoire de données, exécuter:
-```bash
-mkdir data
-touch data/books.txt data/users.txt
+## Architecture
+
+```text
+C++ (Book, User, Library, FileManager)  -->  bindings.cpp (pybind11)  -->  gui/service.py  -->  vues customtkinter
+                  |
+          main.cpp (CLI)
 ```
 
-Pour lancer l'application tout en spécifiant un répertoire, exécuter:
-```bash
-bibliotheque -d data
-```
+| Dossier / fichier | Rôle |
+|---|---|
+| `book.*`, `user.*`, `library.*`, `filemanager.*`, `logger.*` | Logique de la bibliothèque (C++) |
+| `main.cpp` | Interface en ligne de commande |
+| `bindings.cpp` | Module Python `bibliotheque_core` |
+| `gui/` | Interface graphique : `service.py` (accès au C++), vues et dialogues |
+| `gui/tests/` | Tests du service (pytest) |
+| `data/` | Données d'exemple |
+
+## Documentation
+
+Pour la correction de l'atelier :
+
+| Document | Contenu |
+|---|---|
+| [docs/tkinter.md](docs/tkinter.md) | Description de l'interface (maquettes textuelles) et lien avec l'API C++ |
+| [docs/cli.md](docs/cli.md) | Correspondance entre les options du menu CLI et l'API C++ |
+| [docs/classes.md](docs/classes.md) | Diagramme des classes C++ |
+| [PLAN.md](PLAN.md) | Plan d'implémentation de la GUI, phase par phase |
+| [AGENTS.md](AGENTS.md) | Contexte du projet fourni à l'assistant IA (opencode) |
+| [chatsLogs/](chatsLogs/) | Historique des échanges avec l'IA, un fichier par phase |
+| [docs/tp-cpp-questions.md](docs/tp-cpp-questions.md) | Réponses aux questions du TP C++ précédent |
+
+Historique des échanges par phase :
+[AGENTS.md](chatsLogs/phase0-agents-md.md),
+[planification](chatsLogs/phase0-planification-plan.md),
+[phase 1 : bindings](chatsLogs/phase1-bindings.md),
+[phase 2 : service et tests](chatsLogs/phase2-service-tests.md),
+[phase 3 : fenêtre principale](chatsLogs/phase3-fenetre-principale.md),
+[phase 4 : livres](chatsLogs/phase4-livres.md),
+[phase 5 : utilisateurs et statistiques](chatsLogs/phase5-utilisateurs-statistiques.md).
