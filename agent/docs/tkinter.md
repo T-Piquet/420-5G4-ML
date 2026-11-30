@@ -65,13 +65,16 @@ flowchart LR
 ### Données
 
 - Import et export de fichiers CSV : filedialog avec pop up pour échec/succès
-- Bouton `Créer une sauvegarde` : crée une copie de sauvegarde des données, avec pop up pour échec/succès
+- L'import est atomique : au premier conflit, rien n'est ajouté et le pop up d'échec affiche la raison (`Ligne N : ...`, via `FileManager.getLastError`)
+- Bouton `Créer une sauvegarde` : enregistre d'abord les données (`saveLibraryData`), puis crée une copie datée (`books_MM_DD_YY_HHMMSS.backup`, jamais écrasée). Le pop up de succès liste les fichiers créés.
 
 ```mermaid
 flowchart LR
     i1["Importer livres"] --> d1["FileManager.importBooksCSV"]
     i2["Importer utilisateurs"] --> d2["FileManager.importUsersCSV"]
+    i1 & i2 -.-> d6["FileManager.getLastError"]
     e1["Exporter livres"] --> d3["FileManager.saveBooksToCSV"]
     e2["Exporter utilisateurs"] --> d4["FileManager.saveUsersToCSV"]
-    b1["Créer une sauvegarde"] --> d5["FileManager.createBackup"]
+    b1["Créer une sauvegarde"] --> d7["FileManager.saveLibraryData"]
+    b1 --> d5["FileManager.createBackup"]
 ```

@@ -10,7 +10,9 @@ classDiagram
         +checkOut(borrowerId)
         +returnBook()
         +toString() string
+        +toFileFormat() string
         +toCSV() string
+        +fromFileFormat(line)
         +fromCSV(line)
     }
     class User {
@@ -22,7 +24,9 @@ classDiagram
         +hasBorrowedBook(isbn) bool
         +getNumberOfBorrowedBooks() int
         +toString() string
+        +toFileFormat() string
         +toCSV() string
+        +fromFileFormat(line)
         +fromCSV(line)
     }
     class Library {
@@ -50,9 +54,13 @@ classDiagram
     class FileManager {
         -string booksFileName
         -string usersFileName
+        -string lastError
         +saveLibraryData(lib) bool
         +loadLibraryData(lib) bool
-        +createBackup()
+        +createBackup() vector~string~
+        +getLastError() string
+        +verifyBookConflict(lib, book) bool
+        +verifyUserConflict(lib, user) bool
         +importBooksCSV(lib, path) int
         +importUsersCSV(lib, path) int
         +saveBooksToCSV(lib, dir) bool

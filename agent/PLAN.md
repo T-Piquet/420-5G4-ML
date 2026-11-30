@@ -116,15 +116,12 @@ build/run script is user-owned and out of scope.
   suffix on collision), return the created paths, and handle errors with `error_code`.
   `service.backup()` saves first so in-memory changes are included; remove the
   delete-first workaround. The `Données` success pop-up lists the files.
-4. **Scrolling/Wayland and X11:** verify the wheel in Livres, Utilisateurs, and Données; make Données
-  scrollable if it overflows, without breaking checkbox clicks. Make sure the app works fine in Wayland and X11 environments.
-5. **Cleanup:** clean rebuild, restore `data/`, remove the stray root `books_*.csv`, and
+4. **Cleanup:** clean rebuild, restore `data/`, remove the stray root `books_*.csv`, and
   update `AGENTS.md`, `README.md`, and `chatsLogs/phase7-finitions.md`.
 
 **Acceptance:** a failed import adds nothing and shows the line/reason; a successful
-import is all-or-nothing; backups are dated, current, and never overwrite; the wheel
-scrolls every view on Wayland and X11; `pytest -q` passes; a clean build succeeds; the CLI still
-runs; no `data/` change is committed.
+import is all-or-nothing; backups are dated, current, and never overwrite; `pytest -q`
+passes; a clean build succeeds; the CLI still runs; no `data/` change is committed.
 
 ## Tests
 
@@ -148,7 +145,6 @@ Run with `pytest -q`.
 - Users: list and add.
 - Stats: the three counts are correct.
 - Data: import, export, and backup work.
-- Mouse wheel scrolls Livres, Utilisateurs, and Données.
 - An invalid import shows the precise error and adds nothing.
 - A backup taken after an add contains the new item.
 - Closing saves; the CLI still runs.

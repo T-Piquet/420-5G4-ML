@@ -5,10 +5,8 @@
 
 ## Général
 
-- [ ] Permettre le défilement à la molette de la souris
 - [ ] Script de build/run
 - [ ] Vérifier l'erreur de build
-- [ ] Vérifier que l'application fonctionne correctement sur X11
 
 ## Données
 

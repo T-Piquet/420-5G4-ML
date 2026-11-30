@@ -12,7 +12,7 @@ flowchart LR
         m9["9 Emprunter"]
         m10["10 Retourner"]
         m11["11 Statistiques"]
-        m12["12-13 Sauvegarder / backup"]
+        m12["12-13 Sauvegarder / backup daté"]
         m14["14-15 Import / export CSV"]
     end
 
