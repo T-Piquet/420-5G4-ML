@@ -10,6 +10,8 @@ status_text = ctk.StringVar(value="")
 stats_text = ctk.StringVar(value="")
 disponibles_text = ctk.StringVar(value="Livres disponibles : 0 (0 %)")
 indisponibles_text = ctk.StringVar(value="Livres non disponibles : 0 (0 %)")
+search_criteria = ctk.StringVar(value="Titre")
+search_results_text = ctk.StringVar(value="Aucun livre ajouté.")
 
 
 def update_stats():
@@ -26,6 +28,21 @@ def update_stats():
     progress_indisponibles.set(ratio_indisponibles)
 
 
+def search_books():
+    query = search_entry.get().strip().lower()
+    if not query:
+        search_results_text.set("Aucun livre ajouté." if not books else "Entrez un titre ou un auteur.")
+        return
+
+    index = 0 if search_criteria.get() == "Titre" else 1
+    resultats = [
+        f"{book[0]} — {book[1]} ({'disponible' if book[3] else 'non disponible'})"
+        for book in books
+        if query in book[index].lower()
+    ]
+    search_results_text.set("\n".join(resultats) if resultats else "Aucun livre trouvé.")
+
+
 def add_book():
     t = title_entry.get().strip()
     a = author_entry.get().strip()
@@ -34,6 +51,7 @@ def add_book():
         books.append((t, a, i, True))
         status_text.set("Ajouté !")
         update_stats()
+        search_books()
         title_entry.delete(0, "end")
         author_entry.delete(0, "end")
         isbn_entry.delete(0, "end")
@@ -45,6 +63,7 @@ tabview.pack(padx=16, pady=(8, 16), fill="both", expand=True)
 
 add_tab = tabview.add("Ajout d'un livre")
 stats_tab = tabview.add("Statistiques")
+search_tab = tabview.add("Recherche")
 
 container = ctk.CTkFrame(add_tab, fg_color="white")
 container.pack(padx=12, pady=12, fill="both", expand=True)
@@ -76,6 +95,16 @@ ctk.CTkLabel(stats_tab, textvariable=indisponibles_text).pack(anchor="w", padx=1
 progress_indisponibles = ctk.CTkProgressBar(stats_tab, progress_color="#F45B5B")
 progress_indisponibles.set(0)
 progress_indisponibles.pack(fill="x", padx=16, pady=(4, 16))
+
+ctk.CTkLabel(search_tab, text="Chercher par").pack(anchor="w", padx=16, pady=(16, 0))
+ctk.CTkOptionMenu(search_tab, variable=search_criteria, values=["Titre", "Auteur"]).pack(anchor="w", padx=16, pady=(4, 8))
+
+search_entry = ctk.CTkEntry(search_tab, placeholder_text="Titre ou auteur à rechercher")
+search_entry.pack(padx=16, pady=(4, 8), fill="x")
+
+ctk.CTkButton(search_tab, text="Rechercher", command=search_books).pack(anchor="e", padx=16, pady=(0, 8))
+
+ctk.CTkLabel(search_tab, textvariable=search_results_text, justify="left", wraplength=440).pack(anchor="w", padx=16, pady=(8, 16))
 
 update_stats()
 

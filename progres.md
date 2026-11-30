@@ -6,13 +6,13 @@ Code concerné : `agent/app.py`
 
 ## Étape actuelle
 
-L'interface CustomTkinter de l'ajout d'un livre est en place, avec un onglet pour le formulaire et un onglet pour les statistiques.
+L'interface CustomTkinter de l'ajout d'un livre est en place, avec un onglet pour le formulaire, un onglet pour les statistiques et un onglet pour la recherche.
 
 ## Fait
 
 - Titre principal `Bibliothèque`, centré, en gras.
 - Fenêtre principale dimensionnée à `500x430`.
-- `CTkTabview` avec deux onglets : `Ajout d'un livre` et `Statistiques`.
+- `CTkTabview` avec trois onglets : `Ajout d'un livre`, `Statistiques` et `Recherche`.
 - Conteneur blanc `CTkFrame` pour le formulaire dans l'onglet `Ajout d'un livre`.
 - Bouton `Ajouter un livre` placé au-dessus des champs, aligné à droite.
 - Trois champs avec sous-titre au-dessus et exemple dans le champ :
@@ -20,8 +20,9 @@ L'interface CustomTkinter de l'ajout d'un livre est en place, avec un onglet pou
   - `Auteur` : `Ex : Albert Léberge`
   - `ISBN` : `Ex : 978-2-1234-5678-9`
 - Les livres ajoutés sont enregistrés comme disponibles par défaut (`True`) ; la case à cocher a été retirée du formulaire.
-- Fonction `add_book()` : lecture des champs, ajout dans la liste `books`, vidage des champs, affichage de `Ajouté !` et mise à jour des statistiques.
+- Fonction `add_book()` : lecture des champs, ajout dans la liste `books`, vidage des champs, affichage de `Ajouté !`, mise à jour des statistiques et de la recherche.
 - Fonction `update_stats()` : total des livres, pourcentages et barres de progression pour les livres disponibles et non disponibles ; les sections de titres ont été retirées de l'onglet Statistiques.
+- Onglet `Recherche` : choix du critère `Titre` ou `Auteur`, champ de recherche, bouton `Rechercher` et résultats avec titre, auteur et disponibilité.
 - Label de statut relié à `status_text` : vide au départ, puis `Ajouté !` après un ajout ; le total n'apparaît plus dans la page d'ajout.
 
 ## À corriger
