@@ -86,8 +86,10 @@ pytest -q                                 # GUI service tests (gui/tests/)
   ISBN unique, title+author unique, user ID unique, and borrower/availability must agree.
 - `Library::checkOutBook` / `returnBook` update both the `Book` and the owning `User`;
   keep those two sides in sync when changing borrowing logic.
-- CSV import skips line 1 as a header and aborts at the first conflict. CSV export writes
-  dated `books_MM_DD_YY.csv` / `users_MM_DD_YY.csv` into the chosen directory.
+- CSV import skips line 1 as a header and is atomic: it validates every row (including
+  duplicates inside the file) and aborts at the first conflict without adding anything.
+  CSV export writes dated `books_MM_DD_YY.csv` / `users_MM_DD_YY.csv` into the chosen
+  directory.
 
 ## Extending the app
 

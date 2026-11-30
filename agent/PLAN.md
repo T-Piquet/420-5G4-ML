@@ -101,6 +101,31 @@ the selection.
 
 **Acceptance:** import, export, and backup work, and the manual QA checklist passes.
 
+### 7. Final touches and fixes
+
+Fix the items in `TODO.md`. C++ changes stay in `FileManager` and `bindings.cpp`; the
+build/run script is user-owned and out of scope.
+
+1. **Atomic import:** validate every CSV row (existing conflicts and duplicates within the
+  file) before adding anything. A failure leaves the library unchanged and returns 0.
+  Cover both books and users.
+2. **Import errors:** add `FileManager::lastError` / `getLastError()`, expose it as
+  `get_last_error`, set it in `verify*Conflict`, and prefix `Ligne N :` in the import.
+  `service.last_error()` feeds the `Données` failure pop-up.
+3. **Dated backups:** write `books_MM_DD_YY_HHMMSS.backup` / `users_...backup` (numeric
+  suffix on collision), return the created paths, and handle errors with `error_code`.
+  `service.backup()` saves first so in-memory changes are included; remove the
+  delete-first workaround. The `Données` success pop-up lists the files.
+4. **Scrolling/Wayland and X11:** verify the wheel in Livres, Utilisateurs, and Données; make Données
+  scrollable if it overflows, without breaking checkbox clicks. Make sure the app works fine in Wayland and X11 environments.
+5. **Cleanup:** clean rebuild, restore `data/`, remove the stray root `books_*.csv`, and
+  update `AGENTS.md`, `README.md`, and `chatsLogs/phase7-finitions.md`.
+
+**Acceptance:** a failed import adds nothing and shows the line/reason; a successful
+import is all-or-nothing; backups are dated, current, and never overwrite; the wheel
+scrolls every view on Wayland and X11; `pytest -q` passes; a clean build succeeds; the CLI still
+runs; no `data/` change is committed.
+
 ## Tests
 
 `gui/tests/test_service.py` only:
@@ -110,6 +135,9 @@ the selection.
 3. statistics
 4. CSV import/export
 5. save/load round-trip
+6. atomic import: a conflict adds nothing and `last_error()` names the line
+7. import rejects duplicate rows within the same file
+8. dated backup: includes unsaved changes and never overwrites an earlier backup
 
 Run with `pytest -q`.
 
@@ -120,12 +148,16 @@ Run with `pytest -q`.
 - Users: list and add.
 - Stats: the three counts are correct.
 - Data: import, export, and backup work.
+- Mouse wheel scrolls Livres, Utilisateurs, and Données.
+- An invalid import shows the precise error and adds nothing.
+- A backup taken after an add contains the new item.
 - Closing saves; the CLI still runs.
 
 ## Notes
 
-- The C++ methods print to stdout; the GUI relies only on their bool/int returns.
-- `createBackup` returns `void`; treat no exception as success.
+- The C++ methods print to stdout; the GUI relies on their bool/int returns and
+  `lastError`.
+- `createBackup` returns the created backup paths; an empty list means failure.
 - Keep the `Library` alive; the service copies list results.
 - No C++ tests, no presenter tests, no GUI smoke tests.
 
@@ -133,5 +165,8 @@ Run with `pytest -q`.
 
 - `bibliotheque_core` imports from `build/python/`.
 - The GUI implements `docs/tkinter.md`.
+- Imports are atomic and their errors reach the GUI.
+- Backups are dated and include unsaved changes.
+- The GUI scrolls with the wheel on X11.
 - `pytest -q` passes.
 - Manual QA passes and the CLI still runs.

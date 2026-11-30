@@ -41,7 +41,7 @@ class DataView(ctk.CTkFrame):
         carte = self._build_card(
             2, "Importer un CSV",
             "Ajoute les livres ou les utilisateurs d'un fichier CSV à la bibliothèque. "
-            "L'import s'arrête au premier conflit.")
+            "L'import est annulé au premier conflit (aucune ligne n'est ajoutée).")
         self._add_button(carte, "Importer livres", self._on_import_books)
         self._add_button(carte, "Importer utilisateurs", self._on_import_users)
 

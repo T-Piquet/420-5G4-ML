@@ -2,6 +2,9 @@
 #include <ctime>
 #include <iostream>
 #include <filesystem>
+#include <set>
+#include <utility>
+#include <vector>
 #include "filemanager.h"
 #include "utils.h"
 
@@ -204,19 +207,22 @@ int FileManager::importBooksCSV(Library &library, string csvPath) {
 
   if (!file.is_open()) {
     cout << "Erreur : Impossible d'ouvrir le fichier de livres (" + csvPath + ").\n";
-    return false;
+    return 0;
   }
 
+  // Première passe : valider toutes les lignes avant de modifier la bibliothèque.
+  vector<Book> booksToAdd;
+  set<string> isbns;
+  set<pair<string, string>> titleAuthors;
+
   string line;
-  int count = 0;
   int lineNumber = 0;
 
-  // Validate every book
   while (getline(file, line)) {
     lineNumber++;
 
     if (lineNumber == 1) {
-      // Skip the header of CSVs
+      // Ignorer l'en-tête du CSV.
       continue;
     }
 
@@ -228,24 +234,35 @@ int FileManager::importBooksCSV(Library &library, string csvPath) {
 
     if (!verifyBookConflict(library, book)) {
       cout << csvPath << ":" << "Ligne " << lineNumber << endl;
-      cout << "Import interrompu : " << count << " livre(s) chargé(s) avant l'erreur." << endl;
-      return false;
+      cout << "Import interrompu : aucun livre ajouté." << endl;
+      return 0;
     }
 
+    // Doublons internes au fichier : verifyBookConflict ne voit que la bibliothèque.
+    if (!isbns.insert(book.getISBN()).second ||
+        !titleAuthors.insert(make_pair(book.getTitle(), book.getAuthor())).second) {
+      cout << csvPath << ":" << "Ligne " << lineNumber << endl;
+      cout << "Import interrompu : livre en doublon dans le fichier." << endl;
+      return 0;
+    }
+
+    booksToAdd.push_back(book);
+  }
+
+  // Deuxième passe : appliquer l'import seulement si toutes les lignes sont valides.
+  for (Book &book : booksToAdd) {
     library.addBook(book);
 
-    // Borrow book if imported book had a borrowerId
+    // Emprunter le livre si l'import fournit un emprunteur.
     if (book.getBorrowerId() != "") {
       User *user = library.findUserById(book.getBorrowerId());
       user->borrowBook(book.getISBN());
     }
-
-    count++;
   }
 
   file.close();
-  cout << "Chargé " << count << " livre(s) depuis le fichier.\n";
-  return count;
+  cout << "Chargé " << booksToAdd.size() << " livre(s) depuis le fichier.\n";
+  return static_cast<int>(booksToAdd.size());
 }
 
 // Import Users by CSV
@@ -254,19 +271,22 @@ int FileManager::importUsersCSV(Library &library, string csvPath) {
 
   if (!file.is_open()) {
     cout << "Erreur : Impossible d'ouvrir le fichier d'utilisateurs (" + csvPath + ").\n";
-    return false;
+    return 0;
   }
 
+  // Première passe : valider toutes les lignes avant de modifier la bibliothèque.
+  vector<User> usersToAdd;
+  set<string> userIds;
+  set<string> borrowedIsbns;
+
   string line;
-  int count = 0;
   int lineNumber = 0;
 
-  // Validate every user
   while (getline(file, line)) {
     lineNumber++;
 
     if (lineNumber == 1) {
-      // Skip the header of CSVs
+      // Ignorer l'en-tête du CSV.
       continue;
     }
 
@@ -278,24 +298,42 @@ int FileManager::importUsersCSV(Library &library, string csvPath) {
 
     if (!verifyUserConflict(library, user)) {
       cout << csvPath << ":" << "Ligne " << lineNumber << endl;
-      cout << "Import interrompu : " << count << " utilisateur(s) chargé(s) avant l'erreur." << endl;
-      return false;
+      cout << "Import interrompu : aucun utilisateur ajouté." << endl;
+      return 0;
     }
 
+    // Doublons internes au fichier : verifyUserConflict ne voit que la bibliothèque.
+    if (!userIds.insert(user.getUserId()).second) {
+      cout << csvPath << ":" << "Ligne " << lineNumber << endl;
+      cout << "Import interrompu : utilisateur en doublon dans le fichier." << endl;
+      return 0;
+    }
+
+    for (const string &isbn : user.getBorrowedBooks()) {
+      if (!borrowedIsbns.insert(isbn).second) {
+        cout << csvPath << ":" << "Ligne " << lineNumber << endl;
+        cout << "Import interrompu : livre déjà emprunté dans le fichier." << endl;
+        return 0;
+      }
+    }
+
+    usersToAdd.push_back(user);
+  }
+
+  // Deuxième passe : appliquer l'import seulement si toutes les lignes sont valides.
+  for (User &user : usersToAdd) {
     library.addUser(user);
 
-    // Borrow books if imported user had borrowed books
+    // Emprunter les livres si l'import les associe à l'utilisateur.
     for (const string &isbn : user.getBorrowedBooks()) {
       Book *book = library.findBookByISBN(isbn);
       book->checkOut(user.getUserId());
     }
-
-    count++;
   }
 
   file.close();
-  cout << "Chargé " << count << " utilisateur(s) depuis le fichier.\n";
-  return count;
+  cout << "Chargé " << usersToAdd.size() << " utilisateur(s) depuis le fichier.\n";
+  return static_cast<int>(usersToAdd.size());
 }
 
 bool FileManager::verifyBookConflict(Library &library, Book& book) {

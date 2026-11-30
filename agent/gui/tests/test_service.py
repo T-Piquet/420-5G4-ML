@@ -75,6 +75,78 @@ def test_csv_import_export(service, tmp_path):
     ]
 
 
+def test_import_books_is_atomic_on_conflict(service, tmp_path):
+    assert service.add_book("Existant", "Auteur", "999")
+
+    books_csv = tmp_path / "bad_books.csv"
+    books_csv.write_text(
+        "title,author,isbn,isAvailable,borrowerId,\n"
+        "Nouveau,Auteur,111,1,\n"
+        "Conflit,Auteur,999,1,\n",
+        encoding="utf-8",
+    )
+
+    assert service.import_books(books_csv) == 0
+    assert [book.isbn for book in service.list_books()] == ["999"]
+
+
+def test_import_users_is_atomic_on_conflict(service, tmp_path):
+    assert service.add_user("Existant", "u1")
+
+    users_csv = tmp_path / "bad_users.csv"
+    users_csv.write_text(
+        "name,userId,borrowedBooks,\n"
+        "Nouveau,u2,\n"
+        "Conflit,u1,\n",
+        encoding="utf-8",
+    )
+
+    assert service.import_users(users_csv) == 0
+    assert [user.user_id for user in service.list_users()] == ["u1"]
+
+
+def test_import_rejects_duplicate_books_within_file(service, tmp_path):
+    books_csv = tmp_path / "duplicate_books.csv"
+    books_csv.write_text(
+        "title,author,isbn,isAvailable,borrowerId,\n"
+        "Livre,Auteur,111,1,\n"
+        "Livre bis,Auteur bis,111,1,\n",
+        encoding="utf-8",
+    )
+
+    assert service.import_books(books_csv) == 0
+    assert service.list_books() == []
+
+
+def test_import_rejects_duplicate_users_within_file(service, tmp_path):
+    users_csv = tmp_path / "duplicate_users.csv"
+    users_csv.write_text(
+        "name,userId,borrowedBooks,\n"
+        "Alice,u1,\n"
+        "Bob,u1,\n",
+        encoding="utf-8",
+    )
+
+    assert service.import_users(users_csv) == 0
+    assert service.list_users() == []
+
+
+def test_import_rejects_book_borrowed_twice_in_file(service, tmp_path):
+    assert service.add_book("Livre", "Auteur", "111")
+
+    users_csv = tmp_path / "double_borrow.csv"
+    users_csv.write_text(
+        "name,userId,borrowedBooks,\n"
+        "Alice,u1,111\n"
+        "Bob,u2,111\n",
+        encoding="utf-8",
+    )
+
+    assert service.import_users(users_csv) == 0
+    assert service.list_users() == []
+    assert service.list_books()[0].is_available is True
+
+
 def test_save_and_load_round_trip(service, tmp_path):
     assert service.add_book("Le Mythe de Sisyphe", "Albert Camus", "333")
     assert service.add_user("Albert", "u1")
