@@ -1,0 +1,4 @@
+datas/*.csv
+datas/*.idx
+.ipynb_checkpoints/
+__pycache__/
