@@ -23,4 +23,8 @@ python3 -m pip install -r ui/requirements.txt
 python3 ui/app.py
 ```
 
-Le bouton `Charger` lit `data/books.txt` et `data/users.txt` via le C++ et affiche les statistiques puis les livres. L'application ne sauvegarde pas les données.
+L'application s'ouvre sur la page `Accueil` : elle charge `data/books.txt` et `data/users.txt`, affiche les statistiques et la liste des livres. Le bouton `Recharger` relit les fichiers, et `Gérer` ouvre la page de gestion.
+
+La page `Gérer` affiche les livres dans un tableau. Sélectionner une ligne remplit le formulaire pour modifier le livre, ou laisser le formulaire vide et cliquer sur `Ajouter` pour créer un livre. L'ISBN sert de clé : il doit être unique et ne peut pas changer pour un livre déjà emprunté. Un livre emprunté doit référencer un ID présent dans `users.txt`.
+
+Le bouton `Enregistrer` crée des copies `.backup` puis réécrit explicitement `data/books.txt` et `data/users.txt`.
