@@ -45,12 +45,12 @@ agent/
 
 ## Lot 3 — Bindings `Library` + `FileManager`
 
-- [ ] Livres : ajouter, supprimer, chercher par ISBN/titre/auteur, lister tous/disponibles
-- [ ] Usagers : ajouter, chercher par ID, lister
-- [ ] Emprunts : emprunter, retourner
-- [ ] Statistiques : total, disponibles, empruntés, nombre d’usagers
-- [ ] `FileManager` : charger, enregistrer, créer un backup
-- [ ] Vérifier un scénario complet ajout → emprunt → retour → suppression
+- [x] Livres : ajouter, supprimer, chercher par ISBN/titre/auteur, lister tous/disponibles
+- [x] Usagers : ajouter, chercher par ID, lister
+- [x] Emprunts : emprunter, retourner
+- [x] Statistiques : total, disponibles, empruntés, nombre d’usagers
+- [x] `FileManager` : charger, enregistrer, créer un backup
+- [x] Vérifier un scénario complet ajout → emprunt → retour → suppression
 
 ## Lot 6 — Fenêtre et onglets
 
