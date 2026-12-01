@@ -67,6 +67,12 @@ class LibraryApp(ctk.CTk):
                     self.rows, text="Emprunter", width=90,
                     command=lambda isbn=book.isbn: self.open_borrow_dialog(isbn)
                 ).grid(row=r, column=4, sticky="w", padx=8, pady=2)
+            else:
+                ctk.CTkButton(
+                    self.rows, text="Retourner", width=90, fg_color="#8a6d3b",
+                    hover_color="#6e5730",
+                    command=lambda isbn=book.isbn: self.open_return_dialog(isbn)
+                ).grid(row=r, column=4, sticky="w", padx=8, pady=2)
 
     def open_borrow_dialog(self, isbn):
         book = self.library.find_book_by_isbn(isbn)
@@ -108,6 +114,35 @@ class LibraryApp(ctk.CTk):
                 error.configure(text="Emprunt impossible (livre ou utilisateur invalide).")
 
         ctk.CTkButton(dialog, text="Confirmer l'emprunt", command=confirm).pack(pady=8)
+
+    def open_return_dialog(self, isbn):
+        book = self.library.find_book_by_isbn(isbn)
+        if book is None or book.available:
+            return
+
+        dialog = ctk.CTkToplevel(self)
+        dialog.title("Retourner un livre")
+        dialog.geometry("420x220")
+        dialog.transient(self)
+        dialog.grab_set()
+
+        ctk.CTkLabel(dialog, text=book.title,
+                     font=ctk.CTkFont(size=16, weight="bold")).pack(pady=(16, 4))
+        ctk.CTkLabel(dialog, text=f"ISBN : {book.isbn}").pack(pady=(0, 4))
+        ctk.CTkLabel(dialog, text=f"Emprunté par : {book.borrower_id}").pack(pady=(0, 12))
+
+        error = ctk.CTkLabel(dialog, text="", text_color="#d9534f")
+        error.pack(pady=(4, 0))
+
+        def confirm():
+            if self.library.return_book(isbn):
+                self.file_manager.save_library_data(self.library)
+                dialog.destroy()
+                self.on_search(None)
+            else:
+                error.configure(text="Retour impossible (livre non emprunté).")
+
+        ctk.CTkButton(dialog, text="Confirmer le retour", command=confirm).pack(pady=8)
 
     def on_mode_change(self, mode):
         self.search.configure(placeholder_text=f"Rechercher un {mode.lower()}…")
