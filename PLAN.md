@@ -72,11 +72,11 @@ agent/
 
 ## Lot 8 — Onglet Usagers
 
-- [ ] Afficher un tableau : nom, ID, nombre d’emprunts, ISBN empruntés
-- [ ] Ajouter le bouton **Ajouter** : nom + ID
-- [ ] Refuser les ID en double et les champs vides
-- [ ] Ne pas proposer de suppression d’usager (non supportée par le C++)
-- [ ] Rafraîchir après ajout
+- [x] Afficher un tableau : nom, ID, nombre d’emprunts, ISBN empruntés
+- [x] Ajouter le bouton **Ajouter** : nom + ID
+- [x] Refuser les ID en double et les champs vides
+- [x] Ne pas proposer de suppression d’usager (non supportée par le C++)
+- [x] Rafraîchir après ajout
 
 ## Lot 9 — Onglet Emprunts
 
