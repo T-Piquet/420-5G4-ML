@@ -80,11 +80,11 @@ agent/
 
 ## Lot 9 — Onglet Emprunts
 
-- [ ] Section Emprunter : livre disponible + usager, bouton Emprunter
-- [ ] Section Retourner : livre emprunté, bouton Retourner
-- [ ] Afficher un tableau des emprunts en cours
-- [ ] Rafraîchir les trois onglets après chaque action
-- [ ] Vérifier les cas refusés : livre déjà pris, retour d’un livre non emprunté
+- [x] Section Emprunter : livre disponible + usager, bouton Emprunter
+- [x] Section Retourner : livre emprunté, bouton Retourner
+- [x] Afficher un tableau des emprunts en cours
+- [x] Rafraîchir les trois onglets après chaque action
+- [x] Vérifier les cas refusés : livre déjà pris, retour d’un livre non emprunté
 
 ## Optionnel en fin de plan
 
