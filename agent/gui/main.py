@@ -34,7 +34,7 @@ class LibraryApp(ctk.CTk):
         self._build_layout()
 
         self.protocol("WM_DELETE_WINDOW", self._on_close)
-        self.refresh_status()
+        self.refresh_all()
 
     def _create_file_manager(self):
         self.data_dir.mkdir(parents=True, exist_ok=True)

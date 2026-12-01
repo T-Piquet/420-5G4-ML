@@ -63,12 +63,12 @@ agent/
 
 ## Lot 7 — Onglet Livre
 
-- [ ] Afficher un tableau : titre, auteur, ISBN, statut, emprunteur
-- [ ] Ajouter le bouton **Ajouter** : titre, auteur, ISBN
-- [ ] Refuser les ISBN en double et les champs vides
-- [ ] Ajouter le bouton **Supprimer** avec confirmation
-- [ ] Refuser la suppression d’un livre emprunté
-- [ ] Rafraîchir après chaque action
+- [x] Afficher un tableau : titre, auteur, ISBN, statut, emprunteur
+- [x] Ajouter le bouton **Ajouter** : titre, auteur, ISBN
+- [x] Refuser les ISBN en double et les champs vides
+- [x] Ajouter le bouton **Supprimer** avec confirmation
+- [x] Refuser la suppression d’un livre emprunté
+- [x] Rafraîchir après chaque action
 
 ## Lot 8 — Onglet Usagers
 
