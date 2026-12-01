@@ -1,21 +1,29 @@
 # AGENTS.md
 
-## Structure
-- `README.md` mappe le repo en 3 parties : `apprentissage/` (notebooks + CSV), `analyse_image/` (notebooks + Fashion-MNIST CSV/IDX + modèles Keras), `agent/` (projet C++ `bibliotheque` + devcontainer).
-- Notebooks principaux : `apprentissage/partie1_2.ipynb`, `partie3_entrainement.ipynb`, `partie3_predictions.ipynb` ; `analyse_image/classification.ipynb`, `test_model.ipynb`.
+## Périmètre
+- `agent/` est un projet C++ autonome : cible CMake `bibliotheque`, point d’entrée `main.cpp`.
+- Aucun test ni runner n’est configuré ; la vérification disponible est la compilation.
 
-## Python / notebooks
-- Dépendances : `requirements.txt` à la racine, figé (TensorFlow/Keras, pandas/numpy, scikit-learn, Jupyter). Pas de `pyproject.toml`, lockfile, ni tests configurés.
-- Exécuter les notebooks depuis leur dossier : les chemins sont relatifs (`apprentissage/` lit `data/...`, `analyse_image/classification.ipynb` lit `datas/fashion-mnist_train.csv`).
-- `.venv/` existe à la racine ; l’utiliser si disponible. Installer si besoin avec `pip install -r requirements.txt` depuis la racine.
-- `classification.ipynb` force CPU via `tf.config.set_visible_devices([], 'GPU')` ; ne pas supposer de GPU.
+## Build et exécution
+- Depuis `agent/` : `mkdir -p build && cd build && cmake .. && make`.
+- Depuis `agent/build/` : `./bibliotheque -d ../data` ; `--data-dir` est équivalent.
+- La CLI n’accepte que `-d/--data-dir` ; sans `-d`, l’application démarre vide et les sauvegardes échouent.
+- Le dossier `-d` doit exister et contenir `books.txt` et `users.txt` ; des exemples sont dans `agent/data/`.
+- `CMakeLists.txt` glob `*.cpp` sans `CONFIGURE_DEPENDS` : relancer `cmake ..` après ajout ou suppression d’un `.cpp`.
+- C++17 strict et `-Wall -Wextra -Wpedantic` ; ne pas éditer `agent/build/`, qui contient des artefacts générés.
 
-## C++ `agent/`
-- CMake 3.21+, C++17 strict, warnings `-Wall -Wextra -Wpedantic`, cible `bibliotheque`. `file(GLOB "*.cpp")` : tout nouveau `.cpp` dans `agent/` entre dans la cible.
-- Build depuis `agent/` : `mkdir -p build && cd build && cmake .. && make`.
-- Run : `./bibliotheque -d <data-dir>` ou `--data-dir` ; le dossier doit exister et contenir `books.txt` / `users.txt` (exemples dans `agent/data/`).
-- `agent/.devcontainer/devcontainer.json` : X11 monté, `DISPLAY`, `--net=host` pour le flux graphique documenté.
+## Architecture
+- `main.cpp` gère la CLI, le menu en français et l’orchestration ; `Library` possède les `Book`/`User` via `unique_ptr`, et `FileManager` gère la persistance.
+- `Library` retourne des pointeurs bruts : la propriété reste dans `Library`.
+- Les contrôles de doublons ISBN/id utilisateur sont uniquement dans le menu, pas dans `Library::addBook` / `addUser`.
 
-## À ne pas refaire
-- Pas de runner, CI, lint/format ni script de test au root : ne pas inventer de commandes `npm`/`make` à la racine.
-- `agent/build/` contient déjà des artefacts générés ; reconstruire proprement si besoin plutôt que de les éditer.
+## Données et persistance
+- `books.txt` : `titre|auteur|isbn|1-ou-0|idEmprunteur` ; `users.txt` : `nom|idUtilisateur|isbn1,isbn2,...`.
+- Les séparateurs ne sont pas échappés ; seules les lignes vides sont ignorées et seule la valeur `1` rend un livre disponible.
+- Quitter via le menu `0` sauvegarde ; le menu `12` sauvegarde et le menu `13` crée des fichiers `.backup`.
+- `saveLibraryData` utilise `&&` : si la sauvegarde des livres échoue, les utilisateurs ne sont pas sauvegardés ; le retour est ignoré à la sortie.
+- Tester sur une copie de `data/` : exécuter l’application avec les exemples peut écraser `books.txt` et `users.txt`.
+
+## Devcontainer
+- `agent/.devcontainer` utilise une base C++ Debian 13 et installe CMake 3.22.2 dans `/opt/cmake`.
+- X11 est monté, `DISPLAY` est transmis et `--net=host` est activé, alors que l’application reste une console.
