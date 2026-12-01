@@ -1,5 +1,6 @@
 #include <sstream>
 #include <iostream>
+#include <algorithm>
 
 #include "book.h"
 
@@ -53,7 +54,10 @@ string Book::toFileFormat() const {
 
 // Parse from file format
 void Book::fromFileFormat(const string& line) {
-    stringstream ss(line);
+    string cleaned = line;
+    cleaned.erase(remove(cleaned.begin(), cleaned.end(), '\r'), cleaned.end());
+
+    stringstream ss(cleaned);
     string token;
 
     getline(ss, title, '|');
