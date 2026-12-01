@@ -2,6 +2,7 @@
 #define FILEMANAGER_H
 
 #include <string>
+#include <vector>
 
 #include "library.h"
 
@@ -11,6 +12,10 @@ class FileManager {
 private:
     string booksFileName;
     string usersFileName;
+    string lastError;
+
+    // Enregistre et affiche un message d'erreur.
+    bool fail(const string& message);
 
 public:
     // Constructor
@@ -22,13 +27,22 @@ public:
     
     // Individual file operations
     bool saveBooksToFile(Library& library);
+    bool saveBooksToCSV(Library& library, string csvDir);
     bool saveUsersToFile(Library& library);
+    bool saveUsersToCSV(Library& library, string csvDir);
     bool loadBooksFromFile(Library& library);
     bool loadUsersFromFile(Library& library);
     
     // Utility methods
     bool fileExists(const string& filename);
-    void createBackup();
+    vector<string> createBackup();
+    string getLastError() const;
+
+    // Import/Export
+    int importBooksCSV(Library& library, string csvPath);
+    int importUsersCSV(Library& library, string csvPath);
+    bool verifyBookConflict(Library &library, Book &book);
+    bool verifyUserConflict(Library &library, User &user);
 };
 
 #endif

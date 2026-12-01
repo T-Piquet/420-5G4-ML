@@ -19,4 +19,16 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     zstd \
     fonts-noto-color-emoji fonts-noto-core fonts-dejavu-core fonts-noto-extra
 
-# ajouter installation ollama et opencode
+# Environnement Python pour la GUI : venv avec accès aux paquets apt (python3-tk).
+# pip système est bloqué sur Debian 13 (PEP 668), d'où le venv dans /opt/venv.
+RUN python3 -m venv --system-site-packages /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir customtkinter pytest \
+    && chown -R vscode:vscode /opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
+
+# Installation ollama
+RUN curl -fsSL https://ollama.com/install.sh | sh
+
+# Installation opencode (dans l'utilisateur vscode)
+USER vscode
+RUN curl -fsSL https://opencode.ai/v2/install | bash
