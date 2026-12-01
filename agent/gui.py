@@ -31,6 +31,11 @@ class LibraryApp(ctk.CTk):
         self.search.pack(side="left", fill="x", expand=True)
         self.search.bind("<KeyRelease>", self.on_search)
 
+        toolbar = ctk.CTkFrame(self, fg_color="transparent")
+        toolbar.pack(fill="x", padx=20, pady=(0, 4))
+        ctk.CTkButton(toolbar, text="Ajouter un livre", width=140,
+                      command=self.open_add_dialog).pack(side="left")
+
         self.rows = ctk.CTkScrollableFrame(self, label_text="Livres")
         self.rows.pack(fill="both", expand=True, padx=20, pady=10)
         for col, weight in enumerate((3, 2, 2, 2, 2)):
@@ -62,17 +67,104 @@ class LibraryApp(ctk.CTk):
             ctk.CTkLabel(self.rows, text=label, text_color=color).grid(
                 row=r, column=3, sticky="w", padx=8)
 
+            actions = ctk.CTkFrame(self.rows, fg_color="transparent")
+            actions.grid(row=r, column=4, sticky="w", padx=8, pady=2)
+
             if book.available:
                 ctk.CTkButton(
-                    self.rows, text="Emprunter", width=90,
+                    actions, text="Emprunter", width=90,
                     command=lambda isbn=book.isbn: self.open_borrow_dialog(isbn)
-                ).grid(row=r, column=4, sticky="w", padx=8, pady=2)
+                ).pack(side="left", padx=(0, 4))
             else:
                 ctk.CTkButton(
-                    self.rows, text="Retourner", width=90, fg_color="#8a6d3b",
+                    actions, text="Retourner", width=90, fg_color="#8a6d3b",
                     hover_color="#6e5730",
                     command=lambda isbn=book.isbn: self.open_return_dialog(isbn)
-                ).grid(row=r, column=4, sticky="w", padx=8, pady=2)
+                ).pack(side="left", padx=(0, 4))
+
+            ctk.CTkButton(
+                actions, text="Supprimer", width=80, fg_color="#a33b3b",
+                hover_color="#822d2d",
+                command=lambda isbn=book.isbn: self.open_remove_dialog(isbn)
+            ).pack(side="left")
+
+    def open_add_dialog(self):
+        dialog = ctk.CTkToplevel(self)
+        dialog.title("Ajouter un livre")
+        dialog.geometry("420x320")
+        dialog.transient(self)
+        dialog.grab_set()
+
+        ctk.CTkLabel(dialog, text="Nouveau livre",
+                     font=ctk.CTkFont(size=16, weight="bold")).pack(pady=(16, 8))
+
+        title_entry = ctk.CTkEntry(dialog, placeholder_text="Titre", width=320)
+        title_entry.pack(pady=4)
+        author_entry = ctk.CTkEntry(dialog, placeholder_text="Auteur", width=320)
+        author_entry.pack(pady=4)
+        isbn_entry = ctk.CTkEntry(dialog, placeholder_text="ISBN", width=320)
+        isbn_entry.pack(pady=4)
+
+        error = ctk.CTkLabel(dialog, text="", text_color="#d9534f")
+        error.pack(pady=(4, 0))
+
+        def confirm():
+            title = title_entry.get().strip()
+            author = author_entry.get().strip()
+            isbn = isbn_entry.get().strip()
+
+            if not title or not author or not isbn:
+                error.configure(text="Titre, auteur et ISBN sont obligatoires.")
+                return
+            if "|" in title or "|" in author or "|" in isbn:
+                error.configure(text="Le caractère '|' est interdit.")
+                return
+            if self.library.find_book_by_isbn(isbn) is not None:
+                error.configure(text=f"Un livre avec l'ISBN {isbn} existe déjà.")
+                return
+
+            self.library.add_book(core.Book(title, author, isbn))
+            self.file_manager.save_library_data(self.library)
+            dialog.destroy()
+            self.on_search(None)
+
+        ctk.CTkButton(dialog, text="Ajouter", command=confirm).pack(pady=10)
+        title_entry.focus_set()
+
+    def open_remove_dialog(self, isbn):
+        book = self.library.find_book_by_isbn(isbn)
+        if book is None:
+            return
+
+        dialog = ctk.CTkToplevel(self)
+        dialog.title("Supprimer un livre")
+        dialog.geometry("440x240")
+        dialog.transient(self)
+        dialog.grab_set()
+
+        ctk.CTkLabel(dialog, text=book.title,
+                     font=ctk.CTkFont(size=16, weight="bold")).pack(pady=(16, 4))
+        ctk.CTkLabel(dialog, text=f"ISBN : {book.isbn}").pack(pady=(0, 8))
+
+        if not book.available:
+            ctk.CTkLabel(
+                dialog, text=f"Attention : ce livre est emprunté par {book.borrower_id}.",
+                text_color="#d9534f").pack(pady=(0, 8))
+
+        error = ctk.CTkLabel(dialog, text="", text_color="#d9534f")
+        error.pack(pady=(4, 0))
+
+        def confirm():
+            if self.library.remove_book(isbn):
+                self.file_manager.save_library_data(self.library)
+                dialog.destroy()
+                self.on_search(None)
+            else:
+                error.configure(text="Suppression impossible (livre introuvable).")
+
+        ctk.CTkButton(dialog, text="Confirmer la suppression",
+                      fg_color="#a33b3b", hover_color="#822d2d",
+                      command=confirm).pack(pady=8)
 
     def open_borrow_dialog(self, isbn):
         book = self.library.find_book_by_isbn(isbn)
