@@ -1,1 +1,4 @@
 build/*
+.venv/
+gui/*.so
+gui/__pycache__/
