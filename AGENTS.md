@@ -7,7 +7,7 @@ Three independent course assignments; no shared build, tests, CI, lint, or forma
 - `agent/` — C++17 CLI library manager plus a devcontainer (not an AI agent).
 
 ## C++ (`agent/`)
-
+    
 Build from `agent/`:
 ```bash
 mkdir -p build && cd build && cmake .. && make
