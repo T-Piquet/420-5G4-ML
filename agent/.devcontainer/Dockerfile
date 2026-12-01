@@ -20,3 +20,9 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     fonts-noto-color-emoji fonts-noto-core fonts-dejavu-core fonts-noto-extra
 
 # ajouter installation ollama et opencode
+# Ollama (le script d'install utilise zstd, déjà installé plus haut)
+RUN curl -fsSL https://ollama.com/install.sh | sh
+
+# opencode, installé pour l'utilisateur vscode (pas root)
+RUN su vscode -c "curl -fsSL https://opencode.ai/install | bash"
+ENV PATH="/home/vscode/.opencode/bin:${PATH}"

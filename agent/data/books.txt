@@ -1,6 +1,5 @@
 Le Petit Prince|Antoine de Saint-Exupéry|9782070612758|1|
 Les Misérables|Victor Hugo|9782253096337|0|USR001
-L'Étranger|Albert Camus|9782070360024|1|
 Madame Bovary|Gustave Flaubert|9782070413119|0|USR002
 Le Rouge et le Noir|Stendhal|9782070411326|1|
 Germinal|Émile Zola|9782253004226|0|USR003
@@ -39,3 +38,4 @@ Maximes|La Rochefoucauld|9782070380987|1|
 Pensées|Blaise Pascal|9782070380994|0|USR014
 Lettres persanes|Montesquieu|9782070381001|1|
 De l'esprit des lois|Montesquieu|9782070381018|1|
+mon nouveau livre|moi meme|1274638274639|1|
