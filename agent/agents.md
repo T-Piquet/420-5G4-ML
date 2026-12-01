@@ -1,7 +1,7 @@
 # agents.md — Système de gestion de bibliothèque personnelle
 
 > Fichier généré avec `/init` (opencode) puis maintenu à jour à chaque étape.
-> **Dernière mise à jour : 2026-11-17**
+> **Dernière mise à jour : 2026-11-30 (remise)**
 
 ## Contexte
 
@@ -93,8 +93,8 @@ Format de stockage (pipe) : `titre|auteur|isbn|disponible|emprunteur` et
 - [x] Bindings pybind11 (`bindings.cpp`) et compilation CMake
 - [x] GUI customTkinter : livres (ajout, suppression, recherche)
 - [x] GUI customTkinter : utilisateurs
-- [ ] GUI customTkinter : emprunts et retours
-- [ ] GUI customTkinter : statistiques, sauvegarde, copie de sauvegarde
+- [x] GUI customTkinter : emprunts et retours
+- [x] GUI customTkinter : statistiques, sauvegarde, copie de sauvegarde
 - [x] Validation de l'interfaçage Python ↔ C++ (scripts de test en REPL)
 
 ## Commandes utiles
@@ -118,7 +118,7 @@ python bibliotheque_gui.py --data-dir data
 |---|---|---|
 | 2026-11-10 | Phase 1 : planification, agents.md, opencode dans le devcontainer | Terminé |
 | 2026-11-17 | Phase 2 : bindings pybind11 + GUI livres/utilisateurs | Terminé |
-| 2026-11-30 | Finalisation et remise | À venir |
+| 2026-11-30 | Finalisation : emprunts, statistiques, sauvegardes et remise | Terminé |
 
 ## Notes d'implémentation (Phase 2)
 
@@ -130,3 +130,27 @@ python bibliotheque_gui.py --data-dir data
 - Vérification en REPL : `Library()`, `add_book`, `search_books_by_title`,
   `find_book_by_isbn` renvoient les données attendues ; la GUI a été testée
   avec `agent/data` (41 livres, 25 utilisateurs).
+
+## Notes d'implémentation (finalisation)
+
+- Quatre onglets : `Livres` (ajout, suppression, recherche titre/auteur),
+  `Utilisateurs`, `Emprunts` (emprunt, retour, liste des livres empruntés avec
+  bouton de retour), `Statistiques` (compteurs, actualisation, sauvegarde,
+  copie de sauvegarde).
+- Chaque mutation (livre, utilisateur, emprunt, retour) rafraîchit toutes les
+  vues et les compteurs.
+- `createBackup()` du C++ refuse d'écraser une sauvegarde existante
+  (`std::filesystem::copy_file` sans `overwrite`) : l'exception est interceptée
+  et affichée dans la barre d'état, la GUI ne plante pas.
+- Tests effectués sur une copie temporaire de `data` (données réelles intactes) :
+  ajout, doublon d'ISBN, recherche, ajout d'utilisateur, emprunt, double emprunt
+  refusé, retour (formulaire et liste), double sauvegarde de secours, sauvegarde
+  et rechargement des fichiers.
+
+## Livrables
+
+- [x] Code C++ original + `bindings.cpp` (interface pybind11)
+- [x] `bibliotheque_gui.py` (customTkinter)
+- [x] `agents.md` versionné
+- [x] Sessions dans `chatsLogs/` (`.md`)
+- [x] Historique Git régulier (Phase 1, Phase 2, remise)

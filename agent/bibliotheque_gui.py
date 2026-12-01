@@ -72,8 +72,7 @@ class LibraryApp(ctk.CTk):
 
         self.protocol("WM_DELETE_WINDOW", self.on_close)
 
-        self.refresh_books()
-        self.refresh_users()
+        self.refresh_all()
         self.set_status(
             f"Données chargées depuis {self.data_dir} "
             f"({self.library.total_books} livre(s), {len(self.library.get_all_users())} utilisateur(s))."
@@ -123,9 +122,13 @@ class LibraryApp(ctk.CTk):
 
         self.tabs.add("Livres")
         self.tabs.add("Utilisateurs")
+        self.tabs.add("Emprunts")
+        self.tabs.add("Statistiques")
 
         self._build_books_tab(self.tabs.tab("Livres"))
         self._build_users_tab(self.tabs.tab("Utilisateurs"))
+        self._build_loans_tab(self.tabs.tab("Emprunts"))
+        self._build_stats_tab(self.tabs.tab("Statistiques"))
 
     def _build_status_bar(self) -> None:
         self.status_label = ctk.CTkLabel(self, text="", anchor="w")
@@ -201,6 +204,90 @@ class LibraryApp(ctk.CTk):
         self.users_list = ctk.CTkScrollableFrame(parent, corner_radius=10)
         self.users_list.grid(row=1, column=0, padx=8, pady=(4, 8), sticky="nsew")
 
+    def _build_loans_tab(self, parent: ctk.CTkFrame) -> None:
+        parent.grid_columnconfigure(0, weight=1)
+        parent.grid_columnconfigure(1, weight=1)
+        parent.grid_rowconfigure(1, weight=1)
+
+        # --- Emprunter ---
+        loan_card = ctk.CTkFrame(parent, corner_radius=10, fg_color=CARD_COLOR)
+        loan_card.grid(row=0, column=0, padx=(8, 4), pady=(8, 4), sticky="nsew")
+        loan_card.grid_columnconfigure(0, weight=1)
+        loan_card.grid_columnconfigure(1, weight=1)
+
+        ctk.CTkLabel(loan_card, text="Emprunter un livre", font=ctk.CTkFont(weight="bold")) \
+            .grid(row=0, column=0, columnspan=2, padx=12, pady=(10, 4), sticky="w")
+
+        self.loan_isbn_entry = ctk.CTkEntry(loan_card, placeholder_text="ISBN du livre")
+        self.loan_user_entry = ctk.CTkEntry(loan_card, placeholder_text="Identifiant de l'utilisateur")
+        self.loan_isbn_entry.grid(row=1, column=0, padx=(12, 6), pady=(0, 12), sticky="ew")
+        self.loan_user_entry.grid(row=1, column=1, padx=(6, 12), pady=(0, 12), sticky="ew")
+        ctk.CTkButton(loan_card, text="Emprunter", command=self.check_out_book) \
+            .grid(row=2, column=0, columnspan=2, padx=12, pady=(0, 12), sticky="ew")
+
+        # --- Retourner ---
+        return_card = ctk.CTkFrame(parent, corner_radius=10, fg_color=CARD_COLOR)
+        return_card.grid(row=0, column=1, padx=(4, 8), pady=(8, 4), sticky="nsew")
+        return_card.grid_columnconfigure(0, weight=1)
+
+        ctk.CTkLabel(return_card, text="Retourner un livre", font=ctk.CTkFont(weight="bold")) \
+            .grid(row=0, column=0, padx=12, pady=(10, 4), sticky="w")
+
+        self.return_isbn_entry = ctk.CTkEntry(return_card, placeholder_text="ISBN du livre")
+        self.return_isbn_entry.grid(row=1, column=0, padx=12, pady=(0, 12), sticky="ew")
+        ctk.CTkButton(return_card, text="Retourner", command=self.return_book) \
+            .grid(row=2, column=0, padx=12, pady=(0, 12), sticky="ew")
+
+        # --- Livres empruntés ---
+        self.loans_list = ctk.CTkScrollableFrame(parent, corner_radius=10)
+        self.loans_list.grid(row=1, column=0, columnspan=2, padx=8, pady=(4, 8), sticky="nsew")
+
+    def _build_stats_tab(self, parent: ctk.CTkFrame) -> None:
+        for column in range(4):
+            parent.grid_columnconfigure(column, weight=1)
+        parent.grid_rowconfigure(2, weight=1)
+
+        self.stat_total = self._stat_card(parent, 0, "Livres")
+        self.stat_available = self._stat_card(parent, 1, "Disponibles")
+        self.stat_out = self._stat_card(parent, 2, "Empruntés")
+        self.stat_users = self._stat_card(parent, 3, "Utilisateurs")
+
+        info_card = ctk.CTkFrame(parent, corner_radius=10, fg_color=CARD_COLOR)
+        info_card.grid(row=1, column=0, columnspan=4, padx=8, pady=8, sticky="ew")
+
+        ctk.CTkLabel(info_card, text="Emplacement des données", font=ctk.CTkFont(weight="bold")) \
+            .grid(row=0, column=0, padx=12, pady=(10, 2), sticky="w")
+        ctk.CTkLabel(info_card, text=str(self.data_dir), text_color=MUTED_COLOR) \
+            .grid(row=1, column=0, padx=12, pady=(0, 4), sticky="w")
+        ctk.CTkLabel(
+            info_card,
+            text=f"{self.books_file.name} et {self.users_file.name} · sauvegarde automatique à la fermeture",
+            text_color=MUTED_COLOR,
+        ).grid(row=2, column=0, padx=12, pady=(0, 10), sticky="w")
+
+        actions = ctk.CTkFrame(parent, corner_radius=10, fg_color=CARD_COLOR)
+        actions.grid(row=2, column=0, columnspan=4, padx=8, pady=(0, 8), sticky="new")
+        ctk.CTkLabel(actions, text="Actions", font=ctk.CTkFont(weight="bold")) \
+            .grid(row=0, column=0, padx=12, pady=(10, 4), sticky="w")
+
+        ctk.CTkButton(actions, text="Actualiser", width=130, command=self.refresh_all) \
+            .grid(row=1, column=0, padx=(12, 6), pady=(0, 12))
+        ctk.CTkButton(actions, text="Sauvegarder", width=130, command=self.save) \
+            .grid(row=1, column=1, padx=6, pady=(0, 12))
+        ctk.CTkButton(actions, text="Créer une sauvegarde", width=180,
+                      fg_color=("gray75", "gray30"), hover_color=("gray65", "gray25"),
+                      command=self.create_backup) \
+            .grid(row=1, column=2, padx=(6, 12), pady=(0, 12))
+
+    def _stat_card(self, parent: ctk.CTkFrame, column: int, title: str) -> ctk.CTkLabel:
+        card = ctk.CTkFrame(parent, corner_radius=10, fg_color=CARD_COLOR)
+        card.grid(row=0, column=column, padx=8, pady=(8, 4), sticky="nsew")
+        ctk.CTkLabel(card, text=title, text_color=MUTED_COLOR) \
+            .pack(padx=16, pady=(14, 0))
+        value = ctk.CTkLabel(card, text="0", font=ctk.CTkFont(size=30, weight="bold"))
+        value.pack(padx=16, pady=(0, 14))
+        return value
+
     # ------------------------------------------------------------------
     # Actions
     # ------------------------------------------------------------------
@@ -225,7 +312,7 @@ class LibraryApp(ctk.CTk):
             entry.delete(0, "end")
 
         self.books_filter = ("all", "")
-        self.refresh_books()
+        self.refresh_all()
         self.set_status(f"Livre « {title} » ajouté.")
 
     def delete_book(self, isbn: str, title: str) -> None:
@@ -234,7 +321,7 @@ class LibraryApp(ctk.CTk):
             return
 
         if self.library.remove_book(isbn):
-            self.refresh_books()
+            self.refresh_all()
             self.set_status(f"Livre « {title} » supprimé.")
         else:
             self.set_status("Livre introuvable.", error=True)
@@ -271,8 +358,67 @@ class LibraryApp(ctk.CTk):
         self.library.add_user(bibliotheque_py.User(name, user_id))
         self.user_name_entry.delete(0, "end")
         self.user_id_entry.delete(0, "end")
-        self.refresh_users()
+        self.refresh_all()
         self.set_status(f"Utilisateur « {name} » ajouté.")
+
+    def check_out_book(self) -> None:
+        isbn = self.loan_isbn_entry.get().strip()
+        user_id = self.loan_user_entry.get().strip()
+
+        if not isbn or not user_id:
+            self.set_status("ISBN et identifiant de l'utilisateur sont obligatoires.", error=True)
+            return
+
+        book = self.library.find_book_by_isbn(isbn)
+        user = self.library.find_user_by_id(user_id)
+
+        if book is None:
+            self.set_status(f"Aucun livre avec l'ISBN {isbn}.", error=True)
+            return
+        if user is None:
+            self.set_status(f"Aucun utilisateur avec l'identifiant {user_id}.", error=True)
+            return
+        if not book.is_available:
+            self.set_status(f"« {book.title} » est déjà emprunté.", error=True)
+            return
+
+        if self.library.check_out_book(isbn, user_id):
+            self.loan_isbn_entry.delete(0, "end")
+            self.loan_user_entry.delete(0, "end")
+            self.refresh_all()
+            self.set_status(f"« {book.title} » emprunté par {user.name}.")
+        else:
+            self.set_status("Emprunt impossible.", error=True)
+
+    def return_book(self) -> None:
+        isbn = self.return_isbn_entry.get().strip()
+        if not isbn:
+            self.set_status("L'ISBN est obligatoire.", error=True)
+            return
+
+        book = self.library.find_book_by_isbn(isbn)
+        if book is None:
+            self.set_status(f"Aucun livre avec l'ISBN {isbn}.", error=True)
+            return
+        if book.is_available:
+            self.set_status(f"« {book.title} » est déjà disponible.", error=True)
+            return
+
+        if self.library.return_book(isbn):
+            self.return_isbn_entry.delete(0, "end")
+            self.refresh_all()
+            self.set_status(f"« {book.title} » retourné.")
+        else:
+            self.set_status("Retour impossible.", error=True)
+
+    def create_backup(self) -> None:
+        try:
+            self.file_manager.create_backup()
+        except Exception as exc:  # copy_file refuse d'écraser une sauvegarde existante
+            self.set_status(f"Copie de sauvegarde impossible : {exc}", error=True)
+            return
+
+        self.set_status(f"Copie de sauvegarde créée dans {self.data_dir}.")
 
     def save(self) -> None:
         try:
@@ -295,6 +441,59 @@ class LibraryApp(ctk.CTk):
     # ------------------------------------------------------------------
     # Rafraîchissement des listes
     # ------------------------------------------------------------------
+    def refresh_all(self) -> None:
+        self.refresh_books()
+        self.refresh_users()
+        self.refresh_loans()
+        self.refresh_stats()
+
+    def refresh_stats(self) -> None:
+        self.stat_total.configure(text=str(self.library.total_books))
+        self.stat_available.configure(text=str(self.library.available_book_count))
+        self.stat_out.configure(text=str(self.library.checked_out_book_count))
+        self.stat_users.configure(text=str(len(self.library.get_all_users())))
+
+    def refresh_loans(self) -> int:
+        for child in self.loans_list.winfo_children():
+            child.destroy()
+
+        loans = [book for book in self.library.get_all_books() if not book.is_available]
+        if not loans:
+            ctk.CTkLabel(self.loans_list, text="Aucun livre emprunté.",
+                         text_color=MUTED_COLOR).pack(pady=24)
+            return 0
+
+        for book in loans:
+            user = self.library.find_user_by_id(book.borrower_id)
+            borrower = f"{user.name} ({book.borrower_id})" if user is not None else book.borrower_id
+
+            row = ctk.CTkFrame(self.loans_list, corner_radius=8, fg_color=("gray85", "gray20"))
+            row.pack(fill="x", padx=4, pady=3)
+            row.grid_columnconfigure(0, weight=3)
+            row.grid_columnconfigure(1, weight=2)
+            row.grid_columnconfigure(2, weight=2)
+
+            ctk.CTkLabel(row, text=book.title,
+                         font=ctk.CTkFont(weight="bold"), anchor="w") \
+                .grid(row=0, column=0, padx=(12, 6), pady=8, sticky="ew")
+            ctk.CTkLabel(row, text=book.isbn, anchor="w", text_color=MUTED_COLOR) \
+                .grid(row=0, column=1, padx=6, pady=8, sticky="ew")
+            ctk.CTkLabel(row, text=f"Emprunté par {borrower}", anchor="w") \
+                .grid(row=0, column=2, padx=6, pady=8, sticky="ew")
+            ctk.CTkButton(row, text="Retourner", width=100,
+                          fg_color=("gray75", "gray30"), hover_color=("gray65", "gray25"),
+                          command=lambda b=book: self.return_loan(b.isbn)) \
+                .grid(row=0, column=3, padx=(6, 12), pady=8)
+
+        return len(loans)
+
+    def return_loan(self, isbn: str) -> None:
+        if self.library.return_book(isbn):
+            self.refresh_all()
+            self.set_status(f"Livre {isbn} retourné.")
+        else:
+            self.set_status("Retour impossible.", error=True)
+
     def refresh_books(self) -> int:
         for child in self.books_list.winfo_children():
             child.destroy()
