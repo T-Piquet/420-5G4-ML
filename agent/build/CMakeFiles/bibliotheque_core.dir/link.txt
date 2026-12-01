@@ -1,0 +1,2 @@
+/usr/bin/ar qc libbibliotheque_core.a CMakeFiles/bibliotheque_core.dir/book.cpp.o CMakeFiles/bibliotheque_core.dir/user.cpp.o CMakeFiles/bibliotheque_core.dir/library.cpp.o CMakeFiles/bibliotheque_core.dir/filemanager.cpp.o
+/usr/bin/ranlib libbibliotheque_core.a

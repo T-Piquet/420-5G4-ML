@@ -1,29 +1,28 @@
 # AGENTS.md
 
 ## Périmètre
-- `agent/` est un projet C++ autonome : cible CMake `bibliotheque`, point d’entrée `main.cpp`.
-- Aucun test ni runner n’est configuré ; la vérification disponible est la compilation.
+- `agent/` contient le cœur C++ de la bibliothèque, un module pybind11 et une interface Python CustomTkinter.
+- Il n’y a plus d’exécutable console ni de `main.cpp` : le point d’entrée utilisateur est `ui/app.py`.
+- Aucun test ni runner n’est configuré ; la vérification disponible est la compilation et un import Python du module.
 
 ## Build et exécution
-- Depuis `agent/` : `mkdir -p build && cd build && cmake .. && make`.
-- Depuis `agent/build/` : `./bibliotheque -d ../data` ; `--data-dir` est équivalent.
-- La CLI n’accepte que `-d/--data-dir` ; sans `-d`, l’application démarre vide et les sauvegardes échouent.
-- Le dossier `-d` doit exister et contenir `books.txt` et `users.txt` ; des exemples sont dans `agent/data/`.
-- `CMakeLists.txt` glob `*.cpp` sans `CONFIGURE_DEPENDS` : relancer `cmake ..` après ajout ou suppression d’un `.cpp`.
-- C++17 strict et `-Wall -Wextra -Wpedantic` ; ne pas éditer `agent/build/`, qui contient des artefacts générés.
+- Depuis `agent/` : `cmake -S . -B build && cmake --build build`.
+- Module pybind11 généré dans `agent/build/python/` ; `ui/app.py` ajoute ce dossier à `sys.path`.
+- Dépendance UI : `python3 -m pip install -r ui/requirements.txt`, puis `python3 ui/app.py`.
+- Le bouton `Charger` lit toujours `agent/data/books.txt` et `agent/data/users.txt` ; il n’y a pas de sauvegarde, pour ne pas écraser les exemples.
+- C++17 strict et `-Wall -Wextra -Wpedantic` sur la bibliothèque C++ et le module ; ne pas éditer `agent/build/`, qui contient des artefacts générés.
 
 ## Architecture
-- `main.cpp` gère la CLI, le menu en français et l’orchestration ; `Library` possède les `Book`/`User` via `unique_ptr`, et `FileManager` gère la persistance.
-- `Library` retourne des pointeurs bruts : la propriété reste dans `Library`.
-- Les contrôles de doublons ISBN/id utilisateur sont uniquement dans le menu, pas dans `Library::addBook` / `addUser`.
+- `CMakeLists.txt` liste explicitement `CORE_SOURCES` : ajouter un `.cpp` au cœur nécessite de modifier cette liste.
+- `bibliotheque_core` compile `book.cpp`, `user.cpp`, `library.cpp`, `filemanager.cpp` ; `bindings.cpp` expose `Library`, `FileManager` et `book_lines`.
+- `Library` possède les `Book`/`User` via `unique_ptr` et retourne des pointeurs bruts : ne pas exposer ces pointeurs au Python, utiliser `book_lines(library)`.
+- API Python : `Library()` + getters de stats, `FileManager(books_path, users_path).load_library_data(library)`, `book_lines(library)`.
 
 ## Données et persistance
 - `books.txt` : `titre|auteur|isbn|1-ou-0|idEmprunteur` ; `users.txt` : `nom|idUtilisateur|isbn1,isbn2,...`.
 - Les séparateurs ne sont pas échappés ; seules les lignes vides sont ignorées et seule la valeur `1` rend un livre disponible.
-- Quitter via le menu `0` sauvegarde ; le menu `12` sauvegarde et le menu `13` crée des fichiers `.backup`.
-- `saveLibraryData` utilise `&&` : si la sauvegarde des livres échoue, les utilisateurs ne sont pas sauvegardés ; le retour est ignoré à la sortie.
-- Tester sur une copie de `data/` : exécuter l’application avec les exemples peut écraser `books.txt` et `users.txt`.
+- `saveLibraryData` utilise `&&` : si la sauvegarde des livres échoue, les utilisateurs ne sont pas sauvegardés.
 
 ## Devcontainer
-- `agent/.devcontainer` utilise une base C++ Debian 13 et installe CMake 3.22.2 dans `/opt/cmake`.
-- X11 est monté, `DISPLAY` est transmis et `--net=host` est activé, alors que l’application reste une console.
+- `agent/.devcontainer` fournit CMake 3.22.2, pybind11 et Tk ; `customtkinter` s’installe via `ui/requirements.txt`.
+- X11 est monté et `DISPLAY` est transmis, nécessaires pour lancer `ui/app.py`.

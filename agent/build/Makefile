@@ -117,6 +117,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named bibliotheque_core
+
+# Build rule for target.
+bibliotheque_core: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 bibliotheque_core
+.PHONY : bibliotheque_core
+
+# fast build rule for target.
+bibliotheque_core/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/build
+.PHONY : bibliotheque_core/fast
+
+#=============================================================================
 # Target rules for targets named bibliotheque
 
 # Build rule for target.
@@ -129,12 +142,36 @@ bibliotheque/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/build
 .PHONY : bibliotheque/fast
 
+bindings.o: bindings.cpp.o
+.PHONY : bindings.o
+
+# target to build an object file
+bindings.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/bindings.cpp.o
+.PHONY : bindings.cpp.o
+
+bindings.i: bindings.cpp.i
+.PHONY : bindings.i
+
+# target to preprocess a source file
+bindings.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/bindings.cpp.i
+.PHONY : bindings.cpp.i
+
+bindings.s: bindings.cpp.s
+.PHONY : bindings.s
+
+# target to generate assembly for a file
+bindings.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/bindings.cpp.s
+.PHONY : bindings.cpp.s
+
 book.o: book.cpp.o
 .PHONY : book.o
 
 # target to build an object file
 book.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/book.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/book.cpp.o
 .PHONY : book.cpp.o
 
 book.i: book.cpp.i
@@ -142,7 +179,7 @@ book.i: book.cpp.i
 
 # target to preprocess a source file
 book.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/book.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/book.cpp.i
 .PHONY : book.cpp.i
 
 book.s: book.cpp.s
@@ -150,7 +187,7 @@ book.s: book.cpp.s
 
 # target to generate assembly for a file
 book.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/book.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/book.cpp.s
 .PHONY : book.cpp.s
 
 filemanager.o: filemanager.cpp.o
@@ -158,7 +195,7 @@ filemanager.o: filemanager.cpp.o
 
 # target to build an object file
 filemanager.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/filemanager.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/filemanager.cpp.o
 .PHONY : filemanager.cpp.o
 
 filemanager.i: filemanager.cpp.i
@@ -166,7 +203,7 @@ filemanager.i: filemanager.cpp.i
 
 # target to preprocess a source file
 filemanager.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/filemanager.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/filemanager.cpp.i
 .PHONY : filemanager.cpp.i
 
 filemanager.s: filemanager.cpp.s
@@ -174,7 +211,7 @@ filemanager.s: filemanager.cpp.s
 
 # target to generate assembly for a file
 filemanager.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/filemanager.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/filemanager.cpp.s
 .PHONY : filemanager.cpp.s
 
 library.o: library.cpp.o
@@ -182,7 +219,7 @@ library.o: library.cpp.o
 
 # target to build an object file
 library.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/library.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/library.cpp.o
 .PHONY : library.cpp.o
 
 library.i: library.cpp.i
@@ -190,7 +227,7 @@ library.i: library.cpp.i
 
 # target to preprocess a source file
 library.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/library.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/library.cpp.i
 .PHONY : library.cpp.i
 
 library.s: library.cpp.s
@@ -198,39 +235,15 @@ library.s: library.cpp.s
 
 # target to generate assembly for a file
 library.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/library.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/library.cpp.s
 .PHONY : library.cpp.s
-
-main.o: main.cpp.o
-.PHONY : main.o
-
-# target to build an object file
-main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/main.cpp.o
-.PHONY : main.cpp.o
-
-main.i: main.cpp.i
-.PHONY : main.i
-
-# target to preprocess a source file
-main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/main.cpp.i
-.PHONY : main.cpp.i
-
-main.s: main.cpp.s
-.PHONY : main.s
-
-# target to generate assembly for a file
-main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/main.cpp.s
-.PHONY : main.cpp.s
 
 user.o: user.cpp.o
 .PHONY : user.o
 
 # target to build an object file
 user.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/user.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/user.cpp.o
 .PHONY : user.cpp.o
 
 user.i: user.cpp.i
@@ -238,7 +251,7 @@ user.i: user.cpp.i
 
 # target to preprocess a source file
 user.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/user.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/user.cpp.i
 .PHONY : user.cpp.i
 
 user.s: user.cpp.s
@@ -246,7 +259,7 @@ user.s: user.cpp.s
 
 # target to generate assembly for a file
 user.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/user.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/user.cpp.s
 .PHONY : user.cpp.s
 
 # Help Target
@@ -258,6 +271,10 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... bibliotheque"
+	@echo "... bibliotheque_core"
+	@echo "... bindings.o"
+	@echo "... bindings.i"
+	@echo "... bindings.s"
 	@echo "... book.o"
 	@echo "... book.i"
 	@echo "... book.s"
@@ -267,9 +284,6 @@ help:
 	@echo "... library.o"
 	@echo "... library.i"
 	@echo "... library.s"
-	@echo "... main.o"
-	@echo "... main.i"
-	@echo "... main.s"
 	@echo "... user.o"
 	@echo "... user.i"
 	@echo "... user.s"

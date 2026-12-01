@@ -1,16 +1,8 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/bibliotheque.dir/book.cpp.o"
-  "CMakeFiles/bibliotheque.dir/book.cpp.o.d"
-  "CMakeFiles/bibliotheque.dir/filemanager.cpp.o"
-  "CMakeFiles/bibliotheque.dir/filemanager.cpp.o.d"
-  "CMakeFiles/bibliotheque.dir/library.cpp.o"
-  "CMakeFiles/bibliotheque.dir/library.cpp.o.d"
-  "CMakeFiles/bibliotheque.dir/main.cpp.o"
-  "CMakeFiles/bibliotheque.dir/main.cpp.o.d"
-  "CMakeFiles/bibliotheque.dir/user.cpp.o"
-  "CMakeFiles/bibliotheque.dir/user.cpp.o.d"
-  "bibliotheque"
-  "bibliotheque.pdb"
+  "CMakeFiles/bibliotheque.dir/bindings.cpp.o"
+  "CMakeFiles/bibliotheque.dir/bindings.cpp.o.d"
+  "python/bibliotheque.cpython-313-x86_64-linux-gnu.so"
+  "python/bibliotheque.pdb"
 )
 
 # Per-language clean rules from dependency scanning.

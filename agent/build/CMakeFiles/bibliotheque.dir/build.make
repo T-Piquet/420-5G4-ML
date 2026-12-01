@@ -69,99 +69,37 @@ include CMakeFiles/bibliotheque.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/bibliotheque.dir/flags.make
 
-CMakeFiles/bibliotheque.dir/book.cpp.o: CMakeFiles/bibliotheque.dir/flags.make
-CMakeFiles/bibliotheque.dir/book.cpp.o: ../book.cpp
-CMakeFiles/bibliotheque.dir/book.cpp.o: CMakeFiles/bibliotheque.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/bibliotheque.dir/book.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/bibliotheque.dir/book.cpp.o -MF CMakeFiles/bibliotheque.dir/book.cpp.o.d -o CMakeFiles/bibliotheque.dir/book.cpp.o -c /workspaces/420-5G4-ML-WS-momo/agent/book.cpp
+CMakeFiles/bibliotheque.dir/bindings.cpp.o: CMakeFiles/bibliotheque.dir/flags.make
+CMakeFiles/bibliotheque.dir/bindings.cpp.o: ../bindings.cpp
+CMakeFiles/bibliotheque.dir/bindings.cpp.o: CMakeFiles/bibliotheque.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/bibliotheque.dir/bindings.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/bibliotheque.dir/bindings.cpp.o -MF CMakeFiles/bibliotheque.dir/bindings.cpp.o.d -o CMakeFiles/bibliotheque.dir/bindings.cpp.o -c /workspaces/420-5G4-ML-WS-momo/agent/bindings.cpp
 
-CMakeFiles/bibliotheque.dir/book.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/bibliotheque.dir/book.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspaces/420-5G4-ML-WS-momo/agent/book.cpp > CMakeFiles/bibliotheque.dir/book.cpp.i
+CMakeFiles/bibliotheque.dir/bindings.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/bibliotheque.dir/bindings.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspaces/420-5G4-ML-WS-momo/agent/bindings.cpp > CMakeFiles/bibliotheque.dir/bindings.cpp.i
 
-CMakeFiles/bibliotheque.dir/book.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/bibliotheque.dir/book.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspaces/420-5G4-ML-WS-momo/agent/book.cpp -o CMakeFiles/bibliotheque.dir/book.cpp.s
-
-CMakeFiles/bibliotheque.dir/filemanager.cpp.o: CMakeFiles/bibliotheque.dir/flags.make
-CMakeFiles/bibliotheque.dir/filemanager.cpp.o: ../filemanager.cpp
-CMakeFiles/bibliotheque.dir/filemanager.cpp.o: CMakeFiles/bibliotheque.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/bibliotheque.dir/filemanager.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/bibliotheque.dir/filemanager.cpp.o -MF CMakeFiles/bibliotheque.dir/filemanager.cpp.o.d -o CMakeFiles/bibliotheque.dir/filemanager.cpp.o -c /workspaces/420-5G4-ML-WS-momo/agent/filemanager.cpp
-
-CMakeFiles/bibliotheque.dir/filemanager.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/bibliotheque.dir/filemanager.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspaces/420-5G4-ML-WS-momo/agent/filemanager.cpp > CMakeFiles/bibliotheque.dir/filemanager.cpp.i
-
-CMakeFiles/bibliotheque.dir/filemanager.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/bibliotheque.dir/filemanager.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspaces/420-5G4-ML-WS-momo/agent/filemanager.cpp -o CMakeFiles/bibliotheque.dir/filemanager.cpp.s
-
-CMakeFiles/bibliotheque.dir/library.cpp.o: CMakeFiles/bibliotheque.dir/flags.make
-CMakeFiles/bibliotheque.dir/library.cpp.o: ../library.cpp
-CMakeFiles/bibliotheque.dir/library.cpp.o: CMakeFiles/bibliotheque.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/bibliotheque.dir/library.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/bibliotheque.dir/library.cpp.o -MF CMakeFiles/bibliotheque.dir/library.cpp.o.d -o CMakeFiles/bibliotheque.dir/library.cpp.o -c /workspaces/420-5G4-ML-WS-momo/agent/library.cpp
-
-CMakeFiles/bibliotheque.dir/library.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/bibliotheque.dir/library.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspaces/420-5G4-ML-WS-momo/agent/library.cpp > CMakeFiles/bibliotheque.dir/library.cpp.i
-
-CMakeFiles/bibliotheque.dir/library.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/bibliotheque.dir/library.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspaces/420-5G4-ML-WS-momo/agent/library.cpp -o CMakeFiles/bibliotheque.dir/library.cpp.s
-
-CMakeFiles/bibliotheque.dir/main.cpp.o: CMakeFiles/bibliotheque.dir/flags.make
-CMakeFiles/bibliotheque.dir/main.cpp.o: ../main.cpp
-CMakeFiles/bibliotheque.dir/main.cpp.o: CMakeFiles/bibliotheque.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/bibliotheque.dir/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/bibliotheque.dir/main.cpp.o -MF CMakeFiles/bibliotheque.dir/main.cpp.o.d -o CMakeFiles/bibliotheque.dir/main.cpp.o -c /workspaces/420-5G4-ML-WS-momo/agent/main.cpp
-
-CMakeFiles/bibliotheque.dir/main.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/bibliotheque.dir/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspaces/420-5G4-ML-WS-momo/agent/main.cpp > CMakeFiles/bibliotheque.dir/main.cpp.i
-
-CMakeFiles/bibliotheque.dir/main.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/bibliotheque.dir/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspaces/420-5G4-ML-WS-momo/agent/main.cpp -o CMakeFiles/bibliotheque.dir/main.cpp.s
-
-CMakeFiles/bibliotheque.dir/user.cpp.o: CMakeFiles/bibliotheque.dir/flags.make
-CMakeFiles/bibliotheque.dir/user.cpp.o: ../user.cpp
-CMakeFiles/bibliotheque.dir/user.cpp.o: CMakeFiles/bibliotheque.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/bibliotheque.dir/user.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/bibliotheque.dir/user.cpp.o -MF CMakeFiles/bibliotheque.dir/user.cpp.o.d -o CMakeFiles/bibliotheque.dir/user.cpp.o -c /workspaces/420-5G4-ML-WS-momo/agent/user.cpp
-
-CMakeFiles/bibliotheque.dir/user.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/bibliotheque.dir/user.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspaces/420-5G4-ML-WS-momo/agent/user.cpp > CMakeFiles/bibliotheque.dir/user.cpp.i
-
-CMakeFiles/bibliotheque.dir/user.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/bibliotheque.dir/user.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspaces/420-5G4-ML-WS-momo/agent/user.cpp -o CMakeFiles/bibliotheque.dir/user.cpp.s
+CMakeFiles/bibliotheque.dir/bindings.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/bibliotheque.dir/bindings.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspaces/420-5G4-ML-WS-momo/agent/bindings.cpp -o CMakeFiles/bibliotheque.dir/bindings.cpp.s
 
 # Object files for target bibliotheque
 bibliotheque_OBJECTS = \
-"CMakeFiles/bibliotheque.dir/book.cpp.o" \
-"CMakeFiles/bibliotheque.dir/filemanager.cpp.o" \
-"CMakeFiles/bibliotheque.dir/library.cpp.o" \
-"CMakeFiles/bibliotheque.dir/main.cpp.o" \
-"CMakeFiles/bibliotheque.dir/user.cpp.o"
+"CMakeFiles/bibliotheque.dir/bindings.cpp.o"
 
 # External object files for target bibliotheque
 bibliotheque_EXTERNAL_OBJECTS =
 
-bibliotheque: CMakeFiles/bibliotheque.dir/book.cpp.o
-bibliotheque: CMakeFiles/bibliotheque.dir/filemanager.cpp.o
-bibliotheque: CMakeFiles/bibliotheque.dir/library.cpp.o
-bibliotheque: CMakeFiles/bibliotheque.dir/main.cpp.o
-bibliotheque: CMakeFiles/bibliotheque.dir/user.cpp.o
-bibliotheque: CMakeFiles/bibliotheque.dir/build.make
-bibliotheque: CMakeFiles/bibliotheque.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable bibliotheque"
+python/bibliotheque.cpython-313-x86_64-linux-gnu.so: CMakeFiles/bibliotheque.dir/bindings.cpp.o
+python/bibliotheque.cpython-313-x86_64-linux-gnu.so: CMakeFiles/bibliotheque.dir/build.make
+python/bibliotheque.cpython-313-x86_64-linux-gnu.so: libbibliotheque_core.a
+python/bibliotheque.cpython-313-x86_64-linux-gnu.so: CMakeFiles/bibliotheque.dir/link.txt
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX shared module python/bibliotheque.cpython-313-x86_64-linux-gnu.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/bibliotheque.dir/link.txt --verbose=$(VERBOSE)
+	/usr/bin/strip /workspaces/420-5G4-ML-WS-momo/agent/build/python/bibliotheque.cpython-313-x86_64-linux-gnu.so
 
 # Rule to build all files generated by this target.
-CMakeFiles/bibliotheque.dir/build: bibliotheque
+CMakeFiles/bibliotheque.dir/build: python/bibliotheque.cpython-313-x86_64-linux-gnu.so
 .PHONY : CMakeFiles/bibliotheque.dir/build
 
 CMakeFiles/bibliotheque.dir/clean:

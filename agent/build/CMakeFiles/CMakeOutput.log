@@ -435,3 +435,18 @@ Parsed CXX implicit link information from above output:
   implicit fwks: []
 
 
+Performing C++ SOURCE FILE Test HAS_FLTO succeeded with the following output:
+Change Dir: /workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_78e09/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_78e09.dir/build.make CMakeFiles/cmTC_78e09.dir/build
+gmake[1]: Entering directory '/workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_78e09.dir/src.cxx.o
+/usr/bin/c++ -DHAS_FLTO  -flto -fno-fat-lto-objects -o CMakeFiles/cmTC_78e09.dir/src.cxx.o -c /workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles/CMakeTmp/src.cxx
+Linking CXX executable cmTC_78e09
+/opt/cmake/bin/cmake -E cmake_link_script CMakeFiles/cmTC_78e09.dir/link.txt --verbose=1
+/usr/bin/c++ CMakeFiles/cmTC_78e09.dir/src.cxx.o -o cmTC_78e09  -flto 
+gmake[1]: Leaving directory '/workspaces/420-5G4-ML-WS-momo/agent/build/CMakeFiles/CMakeTmp'
+
+
+Source file was:
+int main() { return 0; }
