@@ -6,9 +6,10 @@ import bibliotheque_core as core
 
 
 class LibraryApp(ctk.CTk):
-    def __init__(self, library: core.Library):
+    def __init__(self, library: core.Library, file_manager: core.FileManager):
         super().__init__()
         self.library = library
+        self.file_manager = file_manager
 
         ctk.set_appearance_mode("system")
         self.title("Ma bibliothèque")
@@ -32,7 +33,7 @@ class LibraryApp(ctk.CTk):
 
         self.rows = ctk.CTkScrollableFrame(self, label_text="Livres")
         self.rows.pack(fill="both", expand=True, padx=20, pady=10)
-        for col, weight in enumerate((3, 2, 2, 2)):
+        for col, weight in enumerate((3, 2, 2, 2, 2)):
             self.rows.grid_columnconfigure(col, weight=weight)
 
         self.refresh(self.library.all_books())
@@ -41,7 +42,7 @@ class LibraryApp(ctk.CTk):
         for w in self.rows.winfo_children():
             w.destroy()
 
-        for col, text in enumerate(("Titre", "Auteur", "ISBN", "Disponibilité")):
+        for col, text in enumerate(("Titre", "Auteur", "ISBN", "Disponibilité", "Action")):
             ctk.CTkLabel(self.rows, text=text,
                          font=ctk.CTkFont(weight="bold")).grid(
                 row=0, column=col, sticky="w", padx=8, pady=4)
@@ -60,6 +61,53 @@ class LibraryApp(ctk.CTk):
                 label, color = f"Emprunté ({book.borrower_id})", "#d9534f"
             ctk.CTkLabel(self.rows, text=label, text_color=color).grid(
                 row=r, column=3, sticky="w", padx=8)
+
+            if book.available:
+                ctk.CTkButton(
+                    self.rows, text="Emprunter", width=90,
+                    command=lambda isbn=book.isbn: self.open_borrow_dialog(isbn)
+                ).grid(row=r, column=4, sticky="w", padx=8, pady=2)
+
+    def open_borrow_dialog(self, isbn):
+        book = self.library.find_book_by_isbn(isbn)
+        if book is None or not book.available:
+            return
+
+        users = self.library.all_users()
+        dialog = ctk.CTkToplevel(self)
+        dialog.title("Emprunter un livre")
+        dialog.geometry("420x220")
+        dialog.transient(self)
+        dialog.grab_set()
+
+        ctk.CTkLabel(dialog, text=book.title,
+                     font=ctk.CTkFont(size=16, weight="bold")).pack(pady=(16, 4))
+        ctk.CTkLabel(dialog, text=f"ISBN : {book.isbn}").pack(pady=(0, 12))
+
+        if not users:
+            ctk.CTkLabel(dialog, text="Aucun utilisateur enregistré.",
+                         text_color="#d9534f").pack(pady=8)
+            ctk.CTkButton(dialog, text="Fermer", command=dialog.destroy).pack(pady=8)
+            return
+
+        user_map = {f"{u.name} ({u.user_id})": u.user_id for u in users}
+        selected = ctk.StringVar(value=next(iter(user_map)))
+        ctk.CTkOptionMenu(dialog, values=list(user_map),
+                          variable=selected, width=300).pack(pady=4)
+
+        error = ctk.CTkLabel(dialog, text="", text_color="#d9534f")
+        error.pack(pady=(4, 0))
+
+        def confirm():
+            user_id = user_map[selected.get()]
+            if self.library.check_out_book(isbn, user_id):
+                self.file_manager.save_library_data(self.library)
+                dialog.destroy()
+                self.on_search(None)
+            else:
+                error.configure(text="Emprunt impossible (livre ou utilisateur invalide).")
+
+        ctk.CTkButton(dialog, text="Confirmer l'emprunt", command=confirm).pack(pady=8)
 
     def on_mode_change(self, mode):
         self.search.configure(placeholder_text=f"Rechercher un {mode.lower()}…")
@@ -82,7 +130,7 @@ def main():
     fm = core.FileManager(str(data_dir / "books.txt"), str(data_dir / "users.txt"))
     fm.load_library_data(lib)
 
-    app = LibraryApp(lib)
+    app = LibraryApp(lib, fm)
     app.mainloop()
 
 

@@ -1,13 +1,13 @@
-Le Petit Prince|Antoine de Saint-Exupéry|9782070612758|1|
+Le Petit Prince|Antoine de Saint-Exupéry|9782070612758|0|USR003
 Les Misérables|Victor Hugo|9782253096337|0|USR001
-L'Étranger|Albert Camus|9782070360024|1|
+L'Étranger|Albert Camus|9782070360024|0|USR002
 Madame Bovary|Gustave Flaubert|9782070413119|0|USR002
-Le Rouge et le Noir|Stendhal|9782070411326|1|
+Le Rouge et le Noir|Stendhal|9782070411326|0|USR002
 Germinal|Émile Zola|9782253004226|0|USR003
-Le Père Goriot|Honoré de Balzac|9782253085119|1|
-Candide|Voltaire|9782070380015|1|
+Le Père Goriot|Honoré de Balzac|9782253085119|0|USR001
+Candide|Voltaire|9782070380015|0|USR001
 Les Fleurs du mal|Charles Baudelaire|9782070323087|0|USR004
-Notre-Dame de Paris|Victor Hugo|9782253002864|1|
+Notre-Dame de Paris|Victor Hugo|9782253002864|0|USR005
 L'Assommoir|Émile Zola|9782253004233|1|
 Bel-Ami|Guy de Maupassant|9782253005070|0|USR005
 Le Malade imaginaire|Molière|9782070380763|1|
