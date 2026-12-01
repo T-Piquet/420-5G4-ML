@@ -54,12 +54,12 @@ agent/
 
 ## Lot 6 — Fenêtre et onglets
 
-- [ ] Créer la fenêtre `CTk` avec `CTkTabview` : **Livre**, **Usagers**, **Emprunts**
-- [ ] Ajouter une barre de statut : dossier de données et compteurs
-- [ ] Ajouter le menu `Fichier` : Enregistrer, Créer une sauvegarde, Choisir le dossier de données, Quitter
-- [ ] Ajouter un bouton Enregistrer
-- [ ] Sauvegarder automatiquement à la fermeture
-- [ ] Charger les données au démarrage
+- [x] Créer la fenêtre `CTk` avec `CTkTabview` : **Livre**, **Usagers**, **Emprunts**
+- [x] Ajouter une barre de statut : dossier de données et compteurs
+- [x] Ajouter le menu `Fichier` : Enregistrer, Créer une sauvegarde, Choisir le dossier de données, Quitter
+- [x] Ajouter un bouton Enregistrer
+- [x] Sauvegarder automatiquement à la fermeture
+- [x] Charger les données au démarrage
 
 ## Lot 7 — Onglet Livre
 

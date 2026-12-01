@@ -2,3 +2,4 @@ build/*
 .venv/
 gui/*.so
 gui/__pycache__/
+gui/views/__pycache__/

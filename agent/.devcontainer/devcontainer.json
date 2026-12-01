@@ -8,12 +8,12 @@
 
   // Monter le socket X11 hôte dans le conteneur
   "mounts": [
-    "source=\\\\wsl.localhost\\Ubuntu\\mnt\\wslg\\.X11-unix,target=/tmp/.X11-unix,type=bind"
+    "source=\\\\wsl.localhost\\Ubuntu\\mnt\\wslg\\.X11-unix,target=/tmp/.X11-unix,type=bind"  
   ],
 
   // Transmettre la variable d'affichage
   "containerEnv": {
-    "DISPLAY": "${localEnv:DISPLAY}"
+    "DISPLAY": ":0"
   },
 
   // Donner l'accès au serveur X11 (si nécessaire sur certains systèmes)
