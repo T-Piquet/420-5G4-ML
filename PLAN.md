@@ -38,10 +38,10 @@ agent/
 
 ## Lot 2 — Bindings `Book` / `User`
 
-- [ ] Exposer les propriétés de `Book` : titre, auteur, ISBN, disponibilité, emprunteur
-- [ ] Exposer les propriétés de `User` : nom, ID, livres empruntés
-- [ ] Renvoyer des copies, jamais les pointeurs C++
-- [ ] Vérifier les accents et l’encodage UTF-8
+- [x] Exposer les propriétés de `Book` : titre, auteur, ISBN, disponibilité, emprunteur
+- [x] Exposer les propriétés de `User` : nom, ID, livres empruntés
+- [x] Renvoyer des copies, jamais les pointeurs C++
+- [x] Vérifier les accents et l’encodage UTF-8
 
 ## Lot 3 — Bindings `Library` + `FileManager`
 
