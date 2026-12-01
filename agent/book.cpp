@@ -43,7 +43,7 @@ void Book::returnBook() {
 // Display book information
 string Book::toString() const {
     string status = isAvailable ? "Disponible" : "Emprunté par : " + borrowerId;
-    return "Titre: " + title + "\nAuteur: " + author + "\nISBN: " + isbn + "\nStatu: " + status;
+    return "Titre: " + title + "\nAuteur: " + author + "\nISBN: " + isbn + "\nStatut: " + status;
 }
 
 // Format for file storage (pipe-separated)
