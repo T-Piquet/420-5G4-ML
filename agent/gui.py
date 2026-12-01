@@ -37,12 +37,22 @@ class LibraryApp(ctk.CTk):
                       command=self.open_add_dialog).pack(side="left")
         ctk.CTkButton(toolbar, text="Utilisateurs", width=120,
                       command=self.open_users_window).pack(side="left", padx=(8, 0))
+        ctk.CTkButton(toolbar, text="Backup", width=90,
+                      command=self.backup_data).pack(side="right")
+        ctk.CTkButton(toolbar, text="Sauvegarder", width=110,
+                      command=self.save_data).pack(side="right", padx=(0, 8))
+
+        status_bar = ctk.CTkFrame(self)
+        status_bar.pack(side="bottom", fill="x", padx=20, pady=(0, 12))
+        self.status = ctk.CTkLabel(status_bar, text="", anchor="w")
+        self.status.pack(side="left", padx=8, pady=6)
 
         self.rows = ctk.CTkScrollableFrame(self, label_text="Livres")
         self.rows.pack(fill="both", expand=True, padx=20, pady=10)
         for col, weight in enumerate((3, 2, 2, 2, 2)):
             self.rows.grid_columnconfigure(col, weight=weight)
 
+        self.protocol("WM_DELETE_WINDOW", self.on_close)
         self.refresh(self.library.all_books())
 
     def refresh(self, books):
@@ -89,6 +99,31 @@ class LibraryApp(ctk.CTk):
                 hover_color="#822d2d",
                 command=lambda isbn=book.isbn: self.open_remove_dialog(isbn)
             ).pack(side="left")
+
+        self.update_status()
+
+    def update_status(self, message=None):
+        text = (f"{self.library.total_books()} livres · "
+                f"{self.library.available_book_count()} disponibles · "
+                f"{self.library.checked_out_book_count()} empruntés · "
+                f"{len(self.library.all_users())} utilisateurs")
+        if message:
+            text += f"    [{message}]"
+        self.status.configure(text=text)
+
+    def save_data(self):
+        ok = self.file_manager.save_library_data(self.library)
+        self.update_status("Données sauvegardées" if ok else "Échec de la sauvegarde")
+        self.after(2500, self.update_status)
+
+    def backup_data(self):
+        self.file_manager.create_backup()
+        self.update_status("Sauvegarde créée")
+        self.after(2500, self.update_status)
+
+    def on_close(self):
+        self.file_manager.save_library_data(self.library)
+        self.destroy()
 
     def open_users_window(self):
         window = ctk.CTkToplevel(self)

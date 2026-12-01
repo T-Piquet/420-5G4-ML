@@ -73,7 +73,10 @@ string User::toFileFormat() const {
 
 // Parse from file format
 void User::fromFileFormat(const string& line) {
-    stringstream ss(line);
+    string cleaned = line;
+    cleaned.erase(remove(cleaned.begin(), cleaned.end(), '\r'), cleaned.end());
+
+    stringstream ss(cleaned);
     string token;
     
     getline(ss, name, '|');
