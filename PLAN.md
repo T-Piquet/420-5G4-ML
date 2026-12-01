@@ -88,8 +88,8 @@ agent/
 
 ## Optionnel en fin de plan
 
-- [ ] Menu `Outils > Rechercher un livre` (titre/auteur)
-- [ ] Menu `Outils > Statistiques`
+- [x] Menu `Outils > Rechercher un livre` (titre/auteur)
+- [x] Menu `Outils > Statistiques`
 
 ## Commandes
 

@@ -1,7 +1,7 @@
 import sys
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, ttk
 
 import customtkinter as ctk
 
@@ -15,6 +15,111 @@ import bibliotheque_core as core  # noqa: E402
 from gui.views.books_tab import BooksTab  # noqa: E402
 from gui.views.loans_tab import LoansTab  # noqa: E402
 from gui.views.users_tab import UsersTab  # noqa: E402
+
+
+class SearchDialog(ctk.CTkToplevel):
+    def __init__(self, master, app):
+        super().__init__(master)
+        self.app = app
+        self.title("Rechercher un livre")
+        self.geometry("760x440")
+        self.minsize(560, 320)
+        self.transient(master)
+
+        self._build_form()
+        self.result_label = ctk.CTkLabel(self, text="", anchor="w")
+        self.result_label.pack(fill="x", padx=16)
+        self._build_table()
+
+    def _build_form(self):
+        form = ctk.CTkFrame(self)
+        form.pack(fill="x", padx=12, pady=12)
+
+        ctk.CTkLabel(form, text="Champ").grid(
+            row=0, column=0, padx=(8, 4), pady=8, sticky="e"
+        )
+        self.field_box = ctk.CTkComboBox(
+            form, values=["Titre", "Auteur"], width=120, state="readonly"
+        )
+        self.field_box.set("Titre")
+        self.field_box.grid(row=0, column=1, padx=(0, 12), pady=8, sticky="w")
+
+        ctk.CTkLabel(form, text="Recherche").grid(
+            row=0, column=2, padx=(0, 4), pady=8, sticky="e"
+        )
+        self.query_entry = ctk.CTkEntry(form, width=260)
+        self.query_entry.grid(
+            row=0, column=3, padx=(0, 12), pady=8, sticky="ew"
+        )
+        self.query_entry.bind("<Return>", lambda event: self.search())
+
+        ctk.CTkButton(
+            form, text="Rechercher", width=110, command=self.search
+        ).grid(row=0, column=4, padx=(0, 8), pady=8)
+
+        form.columnconfigure(3, weight=1)
+
+    def _build_table(self):
+        container = ctk.CTkFrame(self)
+        container.pack(fill="both", expand=True, padx=12, pady=(8, 12))
+
+        columns = ("title", "author", "isbn", "status", "borrower")
+        self.tree = ttk.Treeview(
+            container, columns=columns, show="headings", selectmode="browse"
+        )
+        self.tree.heading("title", text="Titre")
+        self.tree.heading("author", text="Auteur")
+        self.tree.heading("isbn", text="ISBN")
+        self.tree.heading("status", text="Statut")
+        self.tree.heading("borrower", text="Emprunteur")
+
+        self.tree.column("title", width=240, anchor="w")
+        self.tree.column("author", width=170, anchor="w")
+        self.tree.column("isbn", width=130, anchor="w")
+        self.tree.column("status", width=100, anchor="center")
+        self.tree.column("borrower", width=130, anchor="w")
+
+        scrollbar = ttk.Scrollbar(
+            container, orient="vertical", command=self.tree.yview
+        )
+        self.tree.configure(yscrollcommand=scrollbar.set)
+
+        self.tree.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+
+    def search(self):
+        query = self.query_entry.get().strip()
+        if not query:
+            messagebox.showwarning(
+                "Recherche",
+                "Veuillez saisir un titre ou un auteur.",
+                parent=self,
+            )
+            return
+
+        if self.field_box.get() == "Auteur":
+            results = self.app.library.search_books_by_author(query)
+        else:
+            results = self.app.library.search_books_by_title(query)
+
+        for item in self.tree.get_children():
+            self.tree.delete(item)
+
+        for book in results:
+            status = "Disponible" if book.available else "Emprunté"
+            borrower = book.borrower_id or "—"
+            self.tree.insert(
+                "",
+                "end",
+                values=(book.title, book.author, book.isbn, status, borrower),
+            )
+
+        if results:
+            self.result_label.configure(
+                text=f"{len(results)} résultat(s)."
+            )
+        else:
+            self.result_label.configure(text="Aucun livre trouvé.")
 
 
 class LibraryApp(ctk.CTk):
@@ -61,6 +166,16 @@ class LibraryApp(ctk.CTk):
         file_menu.add_command(label="Quitter", command=self._on_close)
 
         menu_bar.add_cascade(label="Fichier", menu=file_menu)
+
+        tools_menu = tk.Menu(menu_bar, tearoff=False)
+        tools_menu.add_command(
+            label="Rechercher un livre", command=self.search_books
+        )
+        tools_menu.add_command(
+            label="Statistiques", command=self.show_statistics
+        )
+        menu_bar.add_cascade(label="Outils", menu=tools_menu)
+
         self.configure(menu=menu_bar)
 
     def _build_layout(self):
@@ -128,6 +243,19 @@ class LibraryApp(ctk.CTk):
             messagebox.showerror("Sauvegarde", f"Échec : {error}")
             return
         messagebox.showinfo("Sauvegarde", "Sauvegarde créée.")
+
+    def search_books(self):
+        SearchDialog(self, self)
+
+    def show_statistics(self):
+        text = (
+            f"Livres : {self.library.total_books()}\n"
+            f"Disponibles : {self.library.available_book_count()}\n"
+            f"Empruntés : {self.library.checked_out_book_count()}\n"
+            f"Usagers : {self.library.user_count()}\n\n"
+            f"Dossier de données : {self.data_dir}"
+        )
+        messagebox.showinfo("Statistiques", text, parent=self)
 
     def choose_data_dir(self):
         directory = filedialog.askdirectory(
