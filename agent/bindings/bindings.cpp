@@ -64,6 +64,11 @@ PYBIND11_MODULE(bibliotheque_core, m) {
         .def("all_books", [](Library& lib) {
             return copyBooks(lib.getAllBooks());
         })
+        .def("add_user", &Library::addUser)
+        .def("find_user_by_id", [](Library& lib, const std::string& userId) -> py::object {
+            User* u = lib.findUserById(userId);
+            return u ? py::cast(*u) : py::none();
+        })
         .def("all_users", [](Library& lib) {
             return copyUsers(lib.getAllUsers());
         })

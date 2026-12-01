@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import bibliotheque_core as core
 
 lib = core.Library()
@@ -9,5 +11,6 @@ print(f"{len(books)} livres chargés")
 for b in books[:3]:
     print(b.title, "|", b.author, "|", b.isbn, "|", b.available)
 
-assert len(books) == 41
+expected = len([l for l in Path("data/books.txt").read_text().splitlines() if l])
+assert len(books) == expected
 print("OK")

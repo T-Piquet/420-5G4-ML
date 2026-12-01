@@ -7,7 +7,7 @@ Le Père Goriot|Honoré de Balzac|9782253085119|0|USR001
 Candide|Voltaire|9782070380015|0|USR001
 Les Fleurs du mal|Charles Baudelaire|9782070323087|0|USR004
 Notre-Dame de Paris|Victor Hugo|9782253002864|0|USR005
-L'Assommoir|Émile Zola|9782253004233|1|
+L'Assommoir|Émile Zola|9782253004233|0|USR0025
 Bel-Ami|Guy de Maupassant|9782253005070|0|USR005
 Le Malade imaginaire|Molière|9782070380763|1|
 Phèdre|Jean Racine|9782070380800|1|
