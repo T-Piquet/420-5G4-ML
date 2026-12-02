@@ -15,9 +15,10 @@
 ## Architecture
 - `CMakeLists.txt` liste explicitement `CORE_SOURCES` : ajouter un `.cpp` au cœur nécessite de modifier cette liste.
 - `bibliotheque_core` compile `book.cpp`, `user.cpp`, `library.cpp`, `filemanager.cpp` ; `bindings.cpp` expose `Library`, `FileManager` et des fonctions utilitaires.
-- `Library` possède les `Book`/`User` via `unique_ptr` et retourne des pointeurs bruts : ne pas exposer ces pointeurs au Python ; passer par `book_lines(library)`, `book_records(library)` ou `user_ids(library)`.
-- API Python : `Library()` + getters de stats, `FileManager(books_path, users_path).load_library_data(library)`, `book_lines(library)`, `book_records(library)`, `user_ids(library)`, `add_book(...)`, `update_book(...)`, `save_with_backup(file_manager, library)`.
-- L’UI utilise deux `CTkFrame` dans la même fenêtre : `Accueil` et `Gérer`. La page `Gérer` contient un `ttk.Treeview` et un formulaire ajout/modification.
+- `Library` possède les `Book`/`User` via `unique_ptr` et retourne des pointeurs bruts : ne pas exposer ces pointeurs au Python ; passer par `book_lines(library)`, `book_records(library)`, `user_ids(library)` ou `user_records(library)`.
+- API Python : `Library()` + getters de stats, `FileManager(books_path, users_path).load_library_data(library)`, `book_lines(library)`, `book_records(library)`, `user_ids(library)`, `user_records(library)`, `add_book(...)`, `update_book(...)`, `save_with_backup(file_manager, library)`.
+- L’UI utilise une `Sidebar` et deux pages `CTkFrame` dans la même fenêtre : `Accueil` et `Livres`. La page `Livres` contient une liste de `BookRow` custom (pas de `ttk.Treeview`) et un panneau détail/édition.
+- Modules UI : `theme.py` (palette clair), `widgets.py` (`Sidebar`, `StatCard`, `StatusPill`, `BookRow`), `pages.py` (`HomePage`, `BooksPage`), `app.py` (racine et navigation).
 
 ## Données et persistance
 - `books.txt` : `titre|auteur|isbn|1-ou-0|idEmprunteur` ; `users.txt` : `nom|idUtilisateur|isbn1,isbn2,...`.

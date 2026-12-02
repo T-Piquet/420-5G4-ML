@@ -1,1 +1,2 @@
 customtkinter
+pybind11==3.1.0

@@ -53,6 +53,18 @@ std::vector<std::string> user_ids(Library& library) {
     return ids;
 }
 
+std::vector<py::dict> user_records(Library& library) {
+    std::vector<py::dict> records;
+    for (User* user : library.getAllUsers()) {
+        py::dict record;
+        record["id"] = user->getUserId();
+        record["name"] = user->getName();
+        record["borrowed_books"] = user->getBorrowedBooks();
+        records.push_back(record);
+    }
+    return records;
+}
+
 bool add_book(Library& library, const std::string& title, const std::string& author,
               const std::string& isbn, bool available, const std::string& borrower_id) {
     if (!valid_book_fields(title, author, isbn, available, borrower_id)) {
@@ -130,6 +142,7 @@ PYBIND11_MODULE(bibliotheque, m) {
     m.def("book_lines", &book_lines);
     m.def("book_records", &book_records);
     m.def("user_ids", &user_ids);
+    m.def("user_records", &user_records);
     m.def("add_book", &add_book);
     m.def("update_book", &update_book);
     m.def("save_with_backup", &save_with_backup);
