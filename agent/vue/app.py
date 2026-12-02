@@ -6,19 +6,18 @@ from pathlib import Path
 import customtkinter as ctk
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE_DIR = ROOT / "build" / "python"
-if str(MODULE_DIR) not in sys.path:
-    sys.path.insert(0, str(MODULE_DIR))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-import bibliotheque  # noqa: E402
-from pages import (  # noqa: E402
+from controleur import BibliothequeController  # noqa: E402
+from vue.pages import (  # noqa: E402
     BG,
     SIDEBAR,
     SIDEBAR_ACTIVE,
     SIDEBAR_HOVER,
-    BooksPage,
-    HomePage,
-    UsersPage,
+    AccueilPage,
+    LivrePage,
+    UtilisateurPage,
     nav_button,
 )
 
@@ -33,12 +32,7 @@ class App(ctk.CTk):
         self.minsize(1024, 720)
         self.configure(fg_color=BG)
 
-        data_dir = ROOT / "data"
-        self.file_manager = bibliotheque.FileManager(
-            str(data_dir / "books.txt"),
-            str(data_dir / "users.txt"),
-        )
-        self.library = bibliotheque.Library()
+        self.controller = BibliothequeController(ROOT / "data")
 
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(1, weight=1)
@@ -75,28 +69,21 @@ class App(ctk.CTk):
         self.container.grid_columnconfigure(0, weight=1)
 
         self.pages = {
-            "home": HomePage(self.container, self),
-            "books": BooksPage(self.container, self),
-            "users": UsersPage(self.container, self),
+            "home": AccueilPage(self.container, self),
+            "books": LivrePage(self.container, self),
+            "users": UtilisateurPage(self.container, self),
         }
         for page in self.pages.values():
             page.grid(row=0, column=0, sticky="nsew")
 
-        self.reload_data(show_warning=False)
+        self.refresh_all()
         self.show_page("home")
 
     def get_user_options(self):
-        options = []
-        if hasattr(bibliotheque, "user_records"):
-            for user in bibliotheque.user_records(self.library):
-                options.append(f"{user['id']} - {user['name']}")
-        else:
-            options = list(bibliotheque.user_ids(self.library))
-        return options
+        return self.controller.user_options()
 
     def reload_data(self, show_warning=True):
-        self.library = bibliotheque.Library()
-        loaded = self.file_manager.load_library_data(self.library)
+        loaded = self.controller.reload()
         self.refresh_all()
         if not loaded and show_warning:
             messagebox.showwarning("Chargement", "Aucun fichier de données n'a pu être chargé.")

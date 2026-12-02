@@ -1,6 +1,6 @@
 # Application bibliothèque
 
-Interface Python CustomTkinter qui utilise le code C++ via un module pybind11.
+Interface Python CustomTkinter (dossier `vue/`) qui utilise le code C++ (`modele/`) via un module pybind11 exposé par `controleur/`.
 
 ## Prérequis
 - CMake 3.21+, compilateur C++17 et pybind11 disponible pour CMake.
@@ -19,8 +19,8 @@ Le module Python est généré dans `build/python/`.
 ## Interface
 
 ```
-python3 -m pip install -r ui/requirements.txt
-python3 ui/app.py
+python3 -m pip install -r vue/requirements.txt
+python3 vue/app.py
 ```
 
 L'application s'ouvre sur la page `Accueil` : elle charge `data/books.txt` et `data/users.txt`, affiche une liste de livres et un bouton `Recharger`. Une barre de navigation en haut avec des boutons classiques permet de passer aux pages `Livres` et `Utilisateurs`.
@@ -30,3 +30,9 @@ La page `Livres` présente la liste des livres à gauche et un panneau détail/�
 La page `Utilisateurs` suit la même disposition. L'ID sert de clé ; il est verrouillé si l'utilisateur a des emprunts. Supprimer un utilisateur rend automatiquement ses livres.
 
 Le bouton `Enregistrer` crée des copies `.backup` puis réécrit explicitement `data/books.txt` et `data/users.txt`.
+
+## Organisation
+
+- `modele/` : domaine métier C++ (`Book`, `User`, `Library`) et persistance (`FileManager`).
+- `controleur/` : module pybind11 (`bindings.cpp`) et contrôleur Python (`bibliotheque_controller.py`) qui orchestre chargement, validation, opérations CRUD et sauvegarde.
+- `vue/` : application CustomTkinter (`app.py`) et pages ; les vues ne manipulent pas directement le module natif.
