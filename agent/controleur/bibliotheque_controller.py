@@ -71,6 +71,9 @@ class BibliothequeController:
                     "'|' ou un retour à la ligne."
                 )
 
+        if "," in values["isbn"]:
+            return "Le champ ISBN ne peut pas contenir ','."
+
         if not values["available"]:
             borrower = values["borrower_id"]
             if not borrower:

@@ -174,6 +174,17 @@ class UtilisateurPage(ctk.CTkFrame):
         self.records = self.app.controller.user_records()
         self._refresh_rows()
 
+    def sync_selected(self):
+        if not self.selected_id:
+            return
+        record = next(
+            (r for r in self.records if r["id"] == self.selected_id), None
+        )
+        if record is None:
+            self.clear_form()
+            return
+        self._set_borrowed(record.get("borrowed_books") or [])
+
     def _filtered_records(self):
         q = self.search_var.get().strip().lower()
         mode = self.filter_var.get()
@@ -284,6 +295,7 @@ class UtilisateurPage(ctk.CTkFrame):
             messagebox.showerror("Suppression impossible", result.message)
             return
         self.app.refresh_all()
+        self.app.pages["books"].clear_form()
         self.clear_form()
         self.feedback.configure(text=result.message)
 

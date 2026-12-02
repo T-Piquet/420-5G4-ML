@@ -142,125 +142,125 @@ bibliotheque/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/build
 .PHONY : bibliotheque/fast
 
-bindings.o: bindings.cpp.o
-.PHONY : bindings.o
+controleur/bindings.o: controleur/bindings.cpp.o
+.PHONY : controleur/bindings.o
 
 # target to build an object file
-bindings.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/bindings.cpp.o
-.PHONY : bindings.cpp.o
+controleur/bindings.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/controleur/bindings.cpp.o
+.PHONY : controleur/bindings.cpp.o
 
-bindings.i: bindings.cpp.i
-.PHONY : bindings.i
+controleur/bindings.i: controleur/bindings.cpp.i
+.PHONY : controleur/bindings.i
 
 # target to preprocess a source file
-bindings.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/bindings.cpp.i
-.PHONY : bindings.cpp.i
+controleur/bindings.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/controleur/bindings.cpp.i
+.PHONY : controleur/bindings.cpp.i
 
-bindings.s: bindings.cpp.s
-.PHONY : bindings.s
+controleur/bindings.s: controleur/bindings.cpp.s
+.PHONY : controleur/bindings.s
 
 # target to generate assembly for a file
-bindings.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/bindings.cpp.s
-.PHONY : bindings.cpp.s
+controleur/bindings.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque.dir/build.make CMakeFiles/bibliotheque.dir/controleur/bindings.cpp.s
+.PHONY : controleur/bindings.cpp.s
 
-book.o: book.cpp.o
-.PHONY : book.o
+modele/book.o: modele/book.cpp.o
+.PHONY : modele/book.o
 
 # target to build an object file
-book.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/book.cpp.o
-.PHONY : book.cpp.o
+modele/book.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/book.cpp.o
+.PHONY : modele/book.cpp.o
 
-book.i: book.cpp.i
-.PHONY : book.i
+modele/book.i: modele/book.cpp.i
+.PHONY : modele/book.i
 
 # target to preprocess a source file
-book.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/book.cpp.i
-.PHONY : book.cpp.i
+modele/book.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/book.cpp.i
+.PHONY : modele/book.cpp.i
 
-book.s: book.cpp.s
-.PHONY : book.s
+modele/book.s: modele/book.cpp.s
+.PHONY : modele/book.s
 
 # target to generate assembly for a file
-book.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/book.cpp.s
-.PHONY : book.cpp.s
+modele/book.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/book.cpp.s
+.PHONY : modele/book.cpp.s
 
-filemanager.o: filemanager.cpp.o
-.PHONY : filemanager.o
+modele/filemanager.o: modele/filemanager.cpp.o
+.PHONY : modele/filemanager.o
 
 # target to build an object file
-filemanager.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/filemanager.cpp.o
-.PHONY : filemanager.cpp.o
+modele/filemanager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/filemanager.cpp.o
+.PHONY : modele/filemanager.cpp.o
 
-filemanager.i: filemanager.cpp.i
-.PHONY : filemanager.i
+modele/filemanager.i: modele/filemanager.cpp.i
+.PHONY : modele/filemanager.i
 
 # target to preprocess a source file
-filemanager.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/filemanager.cpp.i
-.PHONY : filemanager.cpp.i
+modele/filemanager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/filemanager.cpp.i
+.PHONY : modele/filemanager.cpp.i
 
-filemanager.s: filemanager.cpp.s
-.PHONY : filemanager.s
+modele/filemanager.s: modele/filemanager.cpp.s
+.PHONY : modele/filemanager.s
 
 # target to generate assembly for a file
-filemanager.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/filemanager.cpp.s
-.PHONY : filemanager.cpp.s
+modele/filemanager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/filemanager.cpp.s
+.PHONY : modele/filemanager.cpp.s
 
-library.o: library.cpp.o
-.PHONY : library.o
+modele/library.o: modele/library.cpp.o
+.PHONY : modele/library.o
 
 # target to build an object file
-library.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/library.cpp.o
-.PHONY : library.cpp.o
+modele/library.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/library.cpp.o
+.PHONY : modele/library.cpp.o
 
-library.i: library.cpp.i
-.PHONY : library.i
+modele/library.i: modele/library.cpp.i
+.PHONY : modele/library.i
 
 # target to preprocess a source file
-library.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/library.cpp.i
-.PHONY : library.cpp.i
+modele/library.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/library.cpp.i
+.PHONY : modele/library.cpp.i
 
-library.s: library.cpp.s
-.PHONY : library.s
+modele/library.s: modele/library.cpp.s
+.PHONY : modele/library.s
 
 # target to generate assembly for a file
-library.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/library.cpp.s
-.PHONY : library.cpp.s
+modele/library.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/library.cpp.s
+.PHONY : modele/library.cpp.s
 
-user.o: user.cpp.o
-.PHONY : user.o
+modele/user.o: modele/user.cpp.o
+.PHONY : modele/user.o
 
 # target to build an object file
-user.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/user.cpp.o
-.PHONY : user.cpp.o
+modele/user.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/user.cpp.o
+.PHONY : modele/user.cpp.o
 
-user.i: user.cpp.i
-.PHONY : user.i
+modele/user.i: modele/user.cpp.i
+.PHONY : modele/user.i
 
 # target to preprocess a source file
-user.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/user.cpp.i
-.PHONY : user.cpp.i
+modele/user.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/user.cpp.i
+.PHONY : modele/user.cpp.i
 
-user.s: user.cpp.s
-.PHONY : user.s
+modele/user.s: modele/user.cpp.s
+.PHONY : modele/user.s
 
 # target to generate assembly for a file
-user.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/user.cpp.s
-.PHONY : user.cpp.s
+modele/user.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bibliotheque_core.dir/build.make CMakeFiles/bibliotheque_core.dir/modele/user.cpp.s
+.PHONY : modele/user.cpp.s
 
 # Help Target
 help:
@@ -272,21 +272,21 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... bibliotheque"
 	@echo "... bibliotheque_core"
-	@echo "... bindings.o"
-	@echo "... bindings.i"
-	@echo "... bindings.s"
-	@echo "... book.o"
-	@echo "... book.i"
-	@echo "... book.s"
-	@echo "... filemanager.o"
-	@echo "... filemanager.i"
-	@echo "... filemanager.s"
-	@echo "... library.o"
-	@echo "... library.i"
-	@echo "... library.s"
-	@echo "... user.o"
-	@echo "... user.i"
-	@echo "... user.s"
+	@echo "... controleur/bindings.o"
+	@echo "... controleur/bindings.i"
+	@echo "... controleur/bindings.s"
+	@echo "... modele/book.o"
+	@echo "... modele/book.i"
+	@echo "... modele/book.s"
+	@echo "... modele/filemanager.o"
+	@echo "... modele/filemanager.i"
+	@echo "... modele/filemanager.s"
+	@echo "... modele/library.o"
+	@echo "... modele/library.i"
+	@echo "... modele/library.s"
+	@echo "... modele/user.o"
+	@echo "... modele/user.i"
+	@echo "... modele/user.s"
 .PHONY : help
 
 

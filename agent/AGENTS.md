@@ -23,7 +23,7 @@
 
 ## Données et persistance
 - `books.txt` : `titre|auteur|isbn|1-ou-0|idEmprunteur` ; `users.txt` : `nom|idUtilisateur|isbn1,isbn2,...`.
-- Les séparateurs ne sont pas échappés : le contrôleur et l’UI rejettent `|` et les retours à la ligne dans les champs.
+- Les séparateurs ne sont pas échappés : le contrôleur et l’UI rejettent `|` et les retours à la ligne dans les champs ; l’ISBN rejette aussi la virgule, utilisée comme séparateur dans `users.txt`.
 - L’ISBN est la clé de modification ; le contrôleur et les bindings refusent les doublons. L’ISBN d’un livre emprunté ne peut pas changer, sinon la liste d’emprunts de l’utilisateur serait désynchronisée.
 - Un livre marqué emprunté doit référencer un ID utilisateur existant ; les bindings mettent à jour `User::borrowBook` / `User::returnBook` via `Library::checkOutBook` / `Library::returnBook`.
 - `save_with_backup` appelle `createBackup()` puis `saveLibraryData()` ; `createBackup()` écrase les `.backup` existants et `saveLibraryData` utilise `&&`.

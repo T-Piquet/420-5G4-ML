@@ -275,6 +275,7 @@ class LivrePage(ctk.CTkFrame):
             messagebox.showerror("Ajout impossible", result.message)
             return
         self.app.refresh_all()
+        self.app.pages["users"].sync_selected()
         self.clear_form()
         self.feedback.configure(text=result.message)
 
@@ -295,6 +296,7 @@ class LivrePage(ctk.CTkFrame):
             messagebox.showerror("Modification impossible", result.message)
             return
         self.app.refresh_all()
+        self.app.pages["users"].sync_selected()
         self.clear_form()
         self.feedback.configure(text=result.message)
 

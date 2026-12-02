@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -Dbibliotheque_EXPORTS
 
-CXX_INCLUDES = -I/workspaces/420-5G4-ML-WS-momo/agent -isystem /usr/include/python3.13
+CXX_INCLUDES = -I/workspaces/420-5G4-ML-WS-momo/agent/modele -isystem /usr/include/python3.13
 
 CXX_FLAGS = -fPIC -fvisibility=hidden -Wall -Wextra -Wpedantic -flto -fno-fat-lto-objects -std=c++17
 

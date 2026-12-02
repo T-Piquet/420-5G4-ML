@@ -85,13 +85,21 @@ class App(ctk.CTk):
     def reload_data(self, show_warning=True):
         loaded = self.controller.reload()
         self.refresh_all()
+        self.reset_forms()
         if not loaded and show_warning:
-            messagebox.showwarning("Chargement", "Aucun fichier de données n'a pu être chargé.")
+            messagebox.showwarning(
+                "Chargement",
+                "Un ou plusieurs fichiers de données n'ont pas pu être chargés.",
+            )
         return loaded
 
     def refresh_all(self):
         for page in self.pages.values():
             page.refresh()
+
+    def reset_forms(self):
+        self.pages["books"].clear_form()
+        self.pages["users"].clear_form()
 
     def show_page(self, name):
         page = self.pages.get(name)

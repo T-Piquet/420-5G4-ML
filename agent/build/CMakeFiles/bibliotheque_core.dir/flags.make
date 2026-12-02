@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/workspaces/420-5G4-ML-WS-momo/agent
+CXX_INCLUDES = -I/workspaces/420-5G4-ML-WS-momo/agent/modele
 
 CXX_FLAGS = -fPIC -Wall -Wextra -Wpedantic -std=c++17
 

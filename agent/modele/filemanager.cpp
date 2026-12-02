@@ -19,7 +19,7 @@ bool FileManager::saveLibraryData(Library& library) {
 bool FileManager::loadLibraryData(Library& library) {
     bool booksLoaded = loadBooksFromFile(library);
     bool usersLoaded = loadUsersFromFile(library);
-    return booksLoaded || usersLoaded; // Return true if at least one file was loaded
+    return booksLoaded && usersLoaded; // Success only if both files were loaded
 }
 
 // Save books to file
