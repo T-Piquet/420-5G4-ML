@@ -1,6 +1,7 @@
 #include <fstream>
 #include <iostream>
 #include <filesystem>
+#include <system_error>
 #include "filemanager.h"
 
 using namespace std;
@@ -18,7 +19,7 @@ bool FileManager::saveLibraryData(Library& library) {
 bool FileManager::loadLibraryData(Library& library) {
     bool booksLoaded = loadBooksFromFile(library);
     bool usersLoaded = loadUsersFromFile(library);
-    return booksLoaded || usersLoaded; // Return true if at least one file was loaded
+    return booksLoaded && usersLoaded; // Success only if both files were loaded
 }
 
 // Save books to file
@@ -110,14 +111,29 @@ bool FileManager::fileExists(const string& filename) {
 }
 
 // Create backup
-void FileManager::createBackup() {
+bool FileManager::createBackup() {
+    error_code error;
+
     if (fileExists(booksFileName)) {
-        filesystem::copy_file(booksFileName, booksFileName + ".backup");
+        filesystem::copy_file(booksFileName, booksFileName + ".backup",
+                              filesystem::copy_options::overwrite_existing, error);
+        if (error) {
+            cout << "Erreur : Impossible de sauvegarder " << booksFileName << " : "
+                 << error.message() << "\n";
+            return false;
+        }
     }
-    
+
     if (fileExists(usersFileName)) {
-        filesystem::copy_file(usersFileName, usersFileName + ".backup");
+        filesystem::copy_file(usersFileName, usersFileName + ".backup",
+                              filesystem::copy_options::overwrite_existing, error);
+        if (error) {
+            cout << "Erreur : Impossible de sauvegarder " << usersFileName << " : "
+                 << error.message() << "\n";
+            return false;
+        }
     }
-    
+
     cout << "Fichiers de sauvegarde créés.\n";
+    return true;
 }

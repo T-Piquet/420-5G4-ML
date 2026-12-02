@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -flto -shared  -o python/bibliotheque.cpython-313-x86_64-linux-gnu.so CMakeFiles/bibliotheque.dir/controleur/bindings.cpp.o  libbibliotheque_core.a 

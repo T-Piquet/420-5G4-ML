@@ -1,15 +1,30 @@
 cmake_minimum_required(VERSION 3.21)
-project(bibliotheque)
+project(bibliotheque LANGUAGES CXX)
 
-file(GLOB SOURCES "*.cpp")
-add_executable(${PROJECT_NAME} ${SOURCES})
+set(CORE_SOURCES
+    modele/book.cpp
+    modele/user.cpp
+    modele/library.cpp
+    modele/filemanager.cpp
+)
 
-# Specifie qu'on veut la version C++17 du langage
-set_target_properties(${PROJECT_NAME} PROPERTIES
+add_library(bibliotheque_core STATIC ${CORE_SOURCES})
+target_include_directories(bibliotheque_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/modele)
+target_compile_options(bibliotheque_core PRIVATE -Wall -Wextra -Wpedantic)
+set_target_properties(bibliotheque_core PROPERTIES
     CXX_STANDARD 17
     CXX_STANDARD_REQUIRED YES
     CXX_EXTENSIONS NO
+    POSITION_INDEPENDENT_CODE ON
 )
 
-# flag pour tous les warnings possible
-target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic)
+find_package(pybind11 CONFIG REQUIRED)
+pybind11_add_module(bibliotheque controleur/bindings.cpp)
+target_link_libraries(bibliotheque PRIVATE bibliotheque_core)
+target_compile_options(bibliotheque PRIVATE -Wall -Wextra -Wpedantic)
+set_target_properties(bibliotheque PROPERTIES
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED YES
+    CXX_EXTENSIONS NO
+    LIBRARY_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/python
+)
