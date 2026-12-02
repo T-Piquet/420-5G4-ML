@@ -122,6 +122,60 @@ bool update_book(Library& library, const std::string& old_isbn,
     return true;
 }
 
+bool add_user(Library& library, const std::string& name, const std::string& user_id) {
+    if (!valid_field(name) || !valid_field(user_id)) {
+        return false;
+    }
+    if (library.findUserById(user_id) != nullptr) {
+        return false;
+    }
+
+    User user(name, user_id);
+    library.addUser(user);
+    return true;
+}
+
+bool update_user(Library& library, const std::string& old_id,
+                 const std::string& name, const std::string& new_id) {
+    User* user = library.findUserById(old_id);
+    if (user == nullptr) {
+        return false;
+    }
+    if (!valid_field(name) || !valid_field(new_id)) {
+        return false;
+    }
+    if (new_id != old_id) {
+        if (user->getNumberOfBorrowedBooks() > 0) {
+            return false;
+        }
+        if (library.findUserById(new_id) != nullptr) {
+            return false;
+        }
+        for (Book* book : library.getAllBooks()) {
+            if (book->getBorrowerId() == old_id) {
+                book->setBorrowerId(new_id);
+            }
+        }
+    }
+
+    user->setName(name);
+    user->setUserId(new_id);
+    return true;
+}
+
+bool remove_user(Library& library, const std::string& user_id) {
+    User* user = library.findUserById(user_id);
+    if (user == nullptr) {
+        return false;
+    }
+
+    std::vector<std::string> borrowed = user->getBorrowedBooks();
+    for (const std::string& isbn : borrowed) {
+        library.returnBook(isbn);
+    }
+    return library.removeUser(user_id);
+}
+
 bool save_with_backup(FileManager& manager, Library& library) {
     return manager.createBackup() && manager.saveLibraryData(library);
 }
@@ -145,5 +199,8 @@ PYBIND11_MODULE(bibliotheque, m) {
     m.def("user_records", &user_records);
     m.def("add_book", &add_book);
     m.def("update_book", &update_book);
+    m.def("add_user", &add_user);
+    m.def("update_user", &update_user);
+    m.def("remove_user", &remove_user);
     m.def("save_with_backup", &save_with_backup);
 }

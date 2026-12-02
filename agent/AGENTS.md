@@ -16,9 +16,9 @@
 - `CMakeLists.txt` liste explicitement `CORE_SOURCES` : ajouter un `.cpp` au cœur nécessite de modifier cette liste.
 - `bibliotheque_core` compile `book.cpp`, `user.cpp`, `library.cpp`, `filemanager.cpp` ; `bindings.cpp` expose `Library`, `FileManager` et des fonctions utilitaires.
 - `Library` possède les `Book`/`User` via `unique_ptr` et retourne des pointeurs bruts : ne pas exposer ces pointeurs au Python ; passer par `book_lines(library)`, `book_records(library)`, `user_ids(library)` ou `user_records(library)`.
-- API Python : `Library()` + getters de stats, `FileManager(books_path, users_path).load_library_data(library)`, `book_lines(library)`, `book_records(library)`, `user_ids(library)`, `user_records(library)`, `add_book(...)`, `update_book(...)`, `save_with_backup(file_manager, library)`.
-- L’UI utilise une `Sidebar` et deux pages `CTkFrame` dans la même fenêtre : `Accueil` et `Livres`. La page `Livres` contient une liste de `BookRow` custom (pas de `ttk.Treeview`) et un panneau détail/édition.
-- Modules UI : `theme.py` (palette clair), `widgets.py` (`Sidebar`, `StatCard`, `StatusPill`, `BookRow`), `pages.py` (`HomePage`, `BooksPage`), `app.py` (racine et navigation).
+- API Python : `Library()` + getters de stats, `FileManager(books_path, users_path).load_library_data(library)`, `book_lines(library)`, `book_records(library)`, `user_ids(library)`, `user_records(library)`, `add_book(...)`, `update_book(...)`, `add_user(...)`, `update_user(...)`, `remove_user(...)`, `save_with_backup(file_manager, library)`.
+- L’UI utilise trois pages `CTkFrame` dans la même fenêtre : `Accueil`, `Livres` et `Utilisateurs`. La navigation se fait via une barre supérieure de `tk.Button` classiques (`app.py`). Les pages `Livres`/`Utilisateurs` contiennent des listes custom (`BookRow`/`UserRow`, pas de `ttk.Treeview`) et un panneau détail/édition.
+- Modules UI : `pages.py` (palette locale, helpers boutons, `StatusPill`, `BookRow`, `UserRow`, `section_card`, `HomePage`, `BooksPage`, `UsersPage`) et `app.py` (racine, barre de navigation). Il n’y a plus de `theme.py` ni de `widgets.py`.
 
 ## Données et persistance
 - `books.txt` : `titre|auteur|isbn|1-ou-0|idEmprunteur` ; `users.txt` : `nom|idUtilisateur|isbn1,isbn2,...`.
