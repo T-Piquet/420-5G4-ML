@@ -1,9 +1,19 @@
 #include <iostream>
 #include <algorithm>
+#include <cctype>
 
 #include "library.h"
 
 using namespace std;
+
+namespace {
+string toLowerAscii(string value) {
+    transform(value.begin(), value.end(), value.begin(), [](unsigned char c) {
+        return static_cast<char>(tolower(c));
+    });
+    return value;
+}
+}
 
 // Constructor
 Library::Library() {}
@@ -21,6 +31,9 @@ bool Library::removeBook(const string& isbn) {
         });
     
     if (it != books.end()) {
+        if (!(*it)->getAvailability()) {
+            return false;
+        }
         books.erase(it);
         return true;
     }
@@ -40,14 +53,10 @@ Book* Library::findBookByISBN(const string& isbn) {
 // Search books by title (case-insensitive partial match)
 vector<Book*> Library::searchBooksByTitle(const string& title) {
     vector<Book*> results;
-    string lowerTitle = title;
-    transform(lowerTitle.begin(), lowerTitle.end(), lowerTitle.begin(), ::tolower);
+    const string lowerTitle = toLowerAscii(title);
     
     for (auto& book : books) {
-        string bookTitle = book->getTitle();
-        transform(bookTitle.begin(), bookTitle.end(), bookTitle.begin(), ::tolower);
-        
-        if (bookTitle.find(lowerTitle) != string::npos) {
+        if (toLowerAscii(book->getTitle()).find(lowerTitle) != string::npos) {
             results.push_back(book.get());
         }
     }
@@ -57,14 +66,10 @@ vector<Book*> Library::searchBooksByTitle(const string& title) {
 // Search books by author (case-insensitive partial match)
 vector<Book*> Library::searchBooksByAuthor(const string& author) {
     vector<Book*> results;
-    string lowerAuthor = author;
-    transform(lowerAuthor.begin(), lowerAuthor.end(), lowerAuthor.begin(), ::tolower);
+    const string lowerAuthor = toLowerAscii(author);
     
     for (auto& book : books) {
-        string bookAuthor = book->getAuthor();
-        transform(bookAuthor.begin(), bookAuthor.end(), bookAuthor.begin(), ::tolower);
-        
-        if (bookAuthor.find(lowerAuthor) != string::npos) {
+        if (toLowerAscii(book->getAuthor()).find(lowerAuthor) != string::npos) {
             results.push_back(book.get());
         }
     }
@@ -132,18 +137,16 @@ bool Library::checkOutBook(const string& isbn, const string& userId) {
 bool Library::returnBook(const string& isbn) {
     Book* book = findBookByISBN(isbn);
     
-    if (book && !book->getAvailability()) {
-        // Find the user who borrowed this book
-        for (auto& user : users) {
-            if (user->hasBorrowedBook(isbn)) {
-                user->returnBook(isbn);
-                break;
-            }
-        }
-        book->returnBook();
-        return true;
+    if (!book || book->getAvailability()) {
+        return false;
     }
-    return false;
+
+    User* borrower = findUserById(book->getBorrowerId());
+    if (borrower) {
+        borrower->returnBook(isbn);
+    }
+    book->returnBook();
+    return true;
 }
 
 // Display all books

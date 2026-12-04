@@ -1,6 +1,7 @@
 #include <fstream>
 #include <iostream>
 #include <filesystem>
+#include <system_error>
 #include "filemanager.h"
 
 using namespace std;
@@ -110,14 +111,34 @@ bool FileManager::fileExists(const string& filename) {
 }
 
 // Create backup
-void FileManager::createBackup() {
-    if (fileExists(booksFileName)) {
-        filesystem::copy_file(booksFileName, booksFileName + ".backup");
+bool FileManager::createBackup() {
+    bool success = true;
+
+    auto backupFile = [&success](const string& filename) {
+        if (filename.empty() || !filesystem::exists(filename)) {
+            return;
+        }
+
+        error_code error;
+        filesystem::copy_file(
+            filename,
+            filename + ".backup",
+            filesystem::copy_options::overwrite_existing,
+            error);
+
+        if (error) {
+            cout << "Erreur : impossible de sauvegarder " << filename
+                 << " (" << error.message() << ").\n";
+            success = false;
+        }
+    };
+
+    backupFile(booksFileName);
+    backupFile(usersFileName);
+
+    if (success) {
+        cout << "Fichiers de sauvegarde créés.\n";
     }
-    
-    if (fileExists(usersFileName)) {
-        filesystem::copy_file(usersFileName, usersFileName + ".backup");
-    }
-    
-    cout << "Fichiers de sauvegarde créés.\n";
+
+    return success;
 }

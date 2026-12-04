@@ -14,8 +14,7 @@ void clearScreen() {
 
 void pauseForInput() {
     cout << "\nAppuyez sur Entrée pour continuer...";
-    cin.ignore();
-    cin.get();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
 void displayMenu() {
@@ -124,6 +123,8 @@ int main(int argc, char* argv[]) {
                 
                 if (library.removeBook(isbn)) {
                     cout << "Livre supprimé avec succès !\n";
+                } else if (library.findBookByISBN(isbn)) {
+                    cout << "Impossible de supprimer un livre actuellement emprunté.\n";
                 } else {
                     cout << "Livre non trouvé.\n";
                 }
@@ -243,7 +244,11 @@ int main(int argc, char* argv[]) {
             }
             
             case 13: { // Create Backup
-                fileManager.createBackup();
+                if (fileManager.createBackup()) {
+                    cout << "Sauvegarde créée avec succès !\n";
+                } else {
+                    cout << "Erreur lors de la création de la sauvegarde.\n";
+                }
                 pauseForInput();
                 break;
             }
