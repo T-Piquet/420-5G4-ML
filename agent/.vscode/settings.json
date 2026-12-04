@@ -1,0 +1,14 @@
+{
+    "cmake.sourceDirectory": "${workspaceFolder}",
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/build",
+        "--query-driver=/usr/bin/c++,/usr/bin/g++"
+    ],
+    "clangd.fallbackkFlags": [
+        "-std=c++17",
+        "-I${workspaceFolder}",
+        "-isystem",
+        "/usr/include/python3.13"
+    ],
+    "C_Cpp.intelliSenseEngine": "disabled"
+}
