@@ -11,6 +11,15 @@ FileManager::FileManager(const string& booksFile, const string& usersFile)
 
 // Save all library data
 bool FileManager::saveLibraryData(Library& library) {
+
+    //verifier si les chemins sont vides
+    if (booksFileName.empty() || usersFileName.empty()) {
+        cout << "\nAvertissement : Aucun fichier de sauvegarde spécifié (lancé sans --data-dir)." << "\n";
+        cout << "Les donnees de cette session ne seront pas sauvegardees.\n";
+
+        //retourner false pour empecher la sauvegarde
+        return false;
+    }
     return saveBooksToFile(library) && saveUsersToFile(library);
 }
 
@@ -66,6 +75,10 @@ bool FileManager::loadBooksFromFile(Library& library) {
     string line;
     int count = 0;
     while (getline(file, line)) {
+        // Retire le \r des fichiers en fin de ligne Windows (CRLF)
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
         if (!line.empty()) {
             Book book;
             book.fromFileFormat(line);
@@ -90,6 +103,10 @@ bool FileManager::loadUsersFromFile(Library& library) {
     string line;
     int count = 0;
     while (getline(file, line)) {
+        // Retire le \r des fichiers en fin de ligne Windows (CRLF)
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
         if (!line.empty()) {
             User user;
             user.fromFileFormat(line);
@@ -109,15 +126,36 @@ bool FileManager::fileExists(const string& filename) {
     return file.good();
 }
 
-// Create backup
-void FileManager::createBackup() {
+// Create backup (ecrase les .backup existants)
+bool FileManager::createBackup() {
+    if (booksFileName.empty() || usersFileName.empty()) {
+        cout << "\nAvertissement : Aucun fichier de sauvegarde spécifié.\n";
+        return false;
+    }
+
+    bool ok = true;
+    error_code ec;
+
     if (fileExists(booksFileName)) {
-        filesystem::copy_file(booksFileName, booksFileName + ".backup");
+        filesystem::copy_file(booksFileName, booksFileName + ".backup",
+                              filesystem::copy_options::overwrite_existing, ec);
+        if (ec) {
+            cout << "Erreur : impossible de sauvegarder " << booksFileName << ".\n";
+            ok = false;
+        }
     }
-    
+
     if (fileExists(usersFileName)) {
-        filesystem::copy_file(usersFileName, usersFileName + ".backup");
+        filesystem::copy_file(usersFileName, usersFileName + ".backup",
+                              filesystem::copy_options::overwrite_existing, ec);
+        if (ec) {
+            cout << "Erreur : impossible de sauvegarder " << usersFileName << ".\n";
+            ok = false;
+        }
     }
-    
-    cout << "Fichiers de sauvegarde créés.\n";
+
+    if (ok) {
+        cout << "Fichiers de sauvegarde créés.\n";
+    }
+    return ok;
 }
